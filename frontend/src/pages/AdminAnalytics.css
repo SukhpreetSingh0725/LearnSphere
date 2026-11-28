@@ -79,3 +79,32 @@
   font-weight: 750;
   letter-spacing: -0.5px;
 }
+
+.revenue-placeholder {
+  max-width: 420px;
+  border-color: #7c3aed;
+  background: #faf8ff;
+}
+
+.revenue-placeholder h2 {
+  color: #7c3aed;
+}
+
+.revenue-placeholder span {
+  display: block;
+  margin-top: 12px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Loading and Error */
+
+.admin-analytics.analytics-error {
+  padding: 20px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  color: #b91c1c;
+  font-size: 14px;
+}
