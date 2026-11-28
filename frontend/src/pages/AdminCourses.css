@@ -41,3 +41,62 @@
   font-weight: 700;
   white-space: nowrap;
 }
+
+
+/* Search and Filters */
+
+.admin-course-filters {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  margin-bottom: 22px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+}
+
+.admin-course-filters input,
+.admin-course-filters select {
+  height: 42px;
+  padding: 0 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 13px;
+  outline: none;
+}
+
+.admin-course-filters input {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-course-filters input:focus,
+.admin-course-filters select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+/* Course Cards */
+
+.admin-course-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.admin-course-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
+  transition: 0.2s ease;
+}
+
+.admin-course-card:hover {
+  border-color: #94a3b8;
+  box-shadow: 0 5px 16px rgba(15, 23, 42, 0.07);
+}
