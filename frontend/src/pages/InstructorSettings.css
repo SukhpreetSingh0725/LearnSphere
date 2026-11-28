@@ -97,3 +97,99 @@
     color: #64748b;
     font-size: 12px;
 }
+
+.settings-form {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+}
+
+.settings-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.settings-field label {
+    font-size: 14px;
+    font-weight: 650;
+    color: #334155;
+}
+
+.settings-field input,
+.settings-field textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #1e293b;
+    background: #ffffff;
+    outline: none;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.settings-field input:hover,
+.settings-field textarea:hover {
+    border-color: #94a3b8;
+}
+
+.settings-field input:focus,
+.settings-field textarea:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.settings-field input:disabled {
+    background: #f1f5f9;
+    color: #64748b;
+    border-color: #e2e8f0;
+    cursor: not-allowed;
+}
+
+.settings-field textarea {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.6;
+}
+
+.settings-field small {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* Save Button */
+
+.settings-form button {
+    align-self: flex-start;
+    padding: 12px 26px;
+    background: linear-gradient(135deg, #4f46e5, #2563eb);
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.18);
+}
+
+.settings-form button:hover {
+    background: linear-gradient(135deg, #4338ca, #1d4ed8);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(79, 70, 229, 0.25);
+}
+
+.settings-form button:active {
+    transform: translateY(0);
+}
+
+.settings-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
