@@ -9,7 +9,8 @@ const { createCourse,
         approveCourse,
         rejectCourse,
         getPublishedCourses,
-        getPublishedCourseById
+        getPublishedCourseById,
+        getAllAdminCourses
 } = require("../controllers/courseController");
 
 const { protect } = require("../middleware/authMiddleware");
@@ -88,6 +89,13 @@ router.post(
     createCourse
 );
 
+// Get all courses (Admin only)
+router.get(
+    "/admin/all",
+    protect,
+    authorizeRoles("admin"),
+    getAllAdminCourses
+);
 
 
 module.exports = router;

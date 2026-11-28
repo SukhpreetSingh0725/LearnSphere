@@ -10,6 +10,8 @@ function AdminCourses() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
 
   const fetchCourses = async () => {
     try {
@@ -17,7 +19,7 @@ function AdminCourses() {
       setError("");
 
       const response = await fetch(
-        "http://localhost:5000/api/courses/admin/pending",
+        "http://localhost:5000/api/courses/admin/all",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -40,7 +42,7 @@ function AdminCourses() {
   };
 
   useEffect(() => {
-    fetchCourses();
+    if (token) fetchCourses();
   }, [token]);
 
   const approveCourse = async (courseId) => {
@@ -76,9 +78,7 @@ function AdminCourses() {
       "Enter the reason for rejecting this course:"
     );
 
-    if (!rejectionReason || !rejectionReason.trim()) {
-      return;
-    }
+    if (!rejectionReason || !rejectionReason.trim()) return;
 
     try {
       setMessage("");
@@ -109,20 +109,38 @@ function AdminCourses() {
     }
   };
 
+  const filteredCourses = courses.filter((course) => {
+    const searchText = search.toLowerCase();
+
+    const matchesSearch =
+      course.title?.toLowerCase().includes(searchText) ||
+      course.instructor?.name?.toLowerCase().includes(searchText) ||
+      course.instructor?.email?.toLowerCase().includes(searchText);
+
+    const matchesStatus =
+      statusFilter === "all" || course.status === statusFilter;
+
+    return matchesSearch && matchesStatus;
+  });
+
+  const pendingCount = courses.filter(
+    (course) => course.status === "pending"
+  ).length;
+
   if (loading) {
-    return <p>Loading pending courses...</p>;
+    return <p>Loading courses...</p>;
   }
 
   return (
     <div className="admin-courses">
       <div className="admin-courses-header">
         <div>
-          <h2>Pending Course Approvals</h2>
-          <p>Review and manage courses submitted by instructors.</p>
+          <h2>Course Management</h2>
+          <p>View, search and manage all courses on LearnSphere.</p>
         </div>
 
         <span className="admin-course-count">
-          {courses.length} Pending
+          {courses.length} Total Courses
         </span>
       </div>
 
@@ -138,14 +156,34 @@ function AdminCourses() {
         </div>
       )}
 
-      {courses.length === 0 ? (
+      <div className="admin-course-filters">
+        <input
+          type="text"
+          placeholder="Search by course or instructor..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+
+        <select
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value)}
+        >
+          <option value="all">All Courses</option>
+          <option value="pending">Pending ({pendingCount})</option>
+          <option value="published">Published</option>
+          <option value="rejected">Rejected</option>
+          <option value="draft">Draft</option>
+        </select>
+      </div>
+
+      {filteredCourses.length === 0 ? (
         <div className="admin-empty-state">
-          <h3>All caught up!</h3>
-          <p>There are no pending courses to review.</p>
+          <h3>No courses found</h3>
+          <p>Try changing your search or status filter.</p>
         </div>
       ) : (
         <div className="admin-course-list">
-          {courses.map((course) => (
+          {filteredCourses.map((course) => (
             <div className="admin-course-card" key={course._id}>
               <div className="admin-course-top">
                 <span className="admin-course-category">
@@ -153,7 +191,7 @@ function AdminCourses() {
                 </span>
 
                 <span className="admin-course-status">
-                  Pending Review
+                  {course.status}
                 </span>
               </div>
 
@@ -166,16 +204,12 @@ function AdminCourses() {
               <div className="admin-course-info">
                 <div>
                   <span>Instructor</span>
-                  <strong>
-                    {course.instructor?.name || "Unknown"}
-                  </strong>
+                  <strong>{course.instructor?.name || "Unknown"}</strong>
                 </div>
 
                 <div>
                   <span>Email</span>
-                  <strong>
-                    {course.instructor?.email || "N/A"}
-                  </strong>
+                  <strong>{course.instructor?.email || "N/A"}</strong>
                 </div>
 
                 <div>
@@ -189,21 +223,29 @@ function AdminCourses() {
                 </div>
               </div>
 
-              <div className="admin-course-actions">
-                <button
-                  className="admin-approve-btn"
-                  onClick={() => approveCourse(course._id)}
-                >
-                  Approve
-                </button>
+              {course.status === "pending" && (
+                <div className="admin-course-actions">
+                  <button
+                    className="admin-approve-btn"
+                    onClick={() => approveCourse(course._id)}
+                  >
+                    Approve
+                  </button>
 
-                <button
-                  className="admin-reject-btn"
-                  onClick={() => rejectCourse(course._id)}
-                >
-                  Reject
-                </button>
-              </div>
+                  <button
+                    className="admin-reject-btn"
+                    onClick={() => rejectCourse(course._id)}
+                  >
+                    Reject
+                  </button>
+                </div>
+              )}
+
+              {course.status === "rejected" && course.rejectionReason && (
+                <p className="admin-course-description">
+                  Rejection reason: {course.rejectionReason}
+                </p>
+              )}
             </div>
           ))}
         </div>

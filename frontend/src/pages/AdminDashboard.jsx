@@ -4,6 +4,7 @@ import "./AdminDashboard.css";
 import AdminCourses from "./AdminCourses";
 import AdminUsers from "./AdminUsers";
 import AdminAnalytics from "./AdminAnalytics";
+import AdminInstructors from "./AdminInstructors";
 
 function AdminDashboard() {
   const { user, token, logout } = useAuth();
@@ -83,51 +84,77 @@ function AdminDashboard() {
 
       <main className="admin-main">
         <header className="admin-header">
-          <div>
+          <div className="admin-header-title">
             <h1>{activeTab}</h1>
             <p>Manage your LearnSphere platform</p>
           </div>
 
           <div className="admin-profile">
-            <span>{user?.name || "Admin"}</span>
-            <span className="admin-role">Administrator</span>
+            <div className="admin-profile-avatar">
+              {user?.name?.charAt(0)?.toUpperCase() || "A"}
+            </div>
+
+            <span className="admin-profile-name">
+              {user?.name || "LearnSphere Admin"}
+            </span>
           </div>
-        </header>
+        </header>    
 
-        {activeTab === "Overview" && (
-          <section className="admin-content">
-            <h2>Welcome, {user?.name || "Admin"}!</h2>
-            <p>Here's your platform administration workspace.</p>
+{activeTab === "Overview" && (
+  <section className="admin-content">
 
-            {loading && <p>Loading statistics...</p>}
+    <div className="admin-overview-welcome">
+      <h2>Welcome to LearnSphere!</h2>
+      <p>Monitor your platform, manage courses and oversee your learning community.</p>
+    </div>
 
-            {error && <p>{error}</p>}
+    {loading && <p>Loading statistics...</p>}
 
-            {!loading && !error && stats && (
-              <div className="admin-stats-grid">
-                <div className="admin-stat-card">
-                  <h3>Total Courses</h3>
-                  <p>{stats.totalCourses}</p>
-                </div>
+    {error && <div className="admin-overview-error">{error}</div>}
 
-                <div className="admin-stat-card">
-                  <h3>Pending Courses</h3>
-                  <p>{stats.pendingCourses}</p>
-                </div>
+    {!loading && !error && stats && (
+      <div className="admin-stats-grid">
 
-                <div className="admin-stat-card">
-                  <h3>Total Students</h3>
-                  <p>{stats.totalStudents}</p>
-                </div>
+        <div className="admin-stat-card">
+          <div>
+            <h3>Total Courses</h3>
+            <p>{stats.totalCourses}</p>
+          </div>
+          <span className="admin-stat-icon blue">📚</span>
+        </div>
 
-                <div className="admin-stat-card">
-                  <h3>Total Instructors</h3>
-                  <p>{stats.totalInstructors}</p>
-                </div>
-              </div>
-            )}
-          </section>
-        )}
+        <div className="admin-stat-card">
+          <div>
+            <h3>Total Students</h3>
+            <p>{stats.totalStudents}</p>
+          </div>
+          <span className="admin-stat-icon green">👨‍🎓</span>
+        </div>
+
+        <div className="admin-stat-card">
+          <div>
+            <h3>Total Instructors</h3>
+            <p>{stats.totalInstructors}</p>
+          </div>
+          <span className="admin-stat-icon purple">👨‍🏫</span>
+        </div>
+
+        <div className="admin-stat-card">
+          <div>
+            <h3>Pending Approval</h3>
+            <p>{stats.pendingCourses}</p>
+          </div>
+          <span className="admin-stat-icon orange">⏳</span>
+        </div>
+
+      </div>
+    )}
+
+  </section>
+)}
+
+
+
 
           {activeTab === "Course Management" && (
             <section className="admin-content">
@@ -141,12 +168,11 @@ function AdminDashboard() {
               </section>
             )}
 
-            {activeTab === "Instructor Management" && (
-              <section className="admin-content">
-                <h2>Instructor Management</h2>
-                <p>This section will be implemented next.</p>
-              </section>
-            )}
+              {activeTab === "Instructor Management" && (
+                <section className="admin-content">
+                  <AdminInstructors />
+                </section>
+              )}
               {activeTab === "Analytics" && (
                 <section className="admin-content">
                   <AdminAnalytics />

@@ -3,6 +3,8 @@ const express = require("express");
 const {
   getAllUsers,
   updateUserStatus,
+  updateUserRole,
+  getAllInstructors,
 } = require("../controllers/adminUserController");
 
 const { protect } = require("../middleware/authMiddleware");
@@ -24,6 +26,20 @@ router.patch(
   protect,
   authorizeRoles("admin"),
   updateUserStatus
+);
+// Update user role (Admin only)
+router.patch(
+  "/:id/role",
+  protect,
+  authorizeRoles("admin"),
+  updateUserRole
+);
+// Get all instructors with statistics
+router.get(
+  "/instructors",
+  protect,
+  authorizeRoles("admin"),
+  getAllInstructors
 );
 
 module.exports = router;

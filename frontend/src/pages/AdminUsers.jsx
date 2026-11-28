@@ -128,6 +128,48 @@ function AdminUsers() {
       setUpdatingId("");
     }
   };
+  const handleRoleChange = async (userId, newRole) => {
+    const confirmed = window.confirm(
+      `Are you sure you want to change this user's role to ${newRole}?`
+    );
+  
+    if (!confirmed) return;
+  
+    try {
+      setUpdatingId(userId);
+      setError("");
+  
+      const response = await fetch(
+        `http://localhost:5000/api/admin/users/${userId}/role`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ role: newRole }),
+        }
+      );
+  
+      const data = await response.json();
+  
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Unable to update user role");
+      }
+  
+      setUsers((previousUsers) =>
+        previousUsers.map((user) =>
+          user._id === userId
+            ? { ...user, role: newRole }
+            : user
+        )
+      );
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setUpdatingId("");
+    }
+  };
 
   const filteredUsers = users.filter((user) => {
     const matchesSearch =
@@ -212,6 +254,18 @@ function AdminUsers() {
                     <span className={`user-role ${user.role}`}>
                       {user.role}
                     </span>
+
+                    <select
+                      className="admin-user-role-select"
+                      value={user.role}
+                      disabled={updatingId === user._id}
+                      onChange={(e) =>
+                        handleRoleChange(user._id, e.target.value)
+                      }
+                    >
+                      <option value="student">Student</option>
+                      <option value="instructor">Instructor</option>
+                    </select>
                   </td>
                   <td>
                     {new Date(user.createdAt).toLocaleDateString()}

@@ -1,0 +1,62 @@
+.admin-instructor-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 180px;
+  }
+  
+  .admin-instructor-info img,
+  .admin-instructor-avatar {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  
+  .admin-instructor-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e0e7ff;
+    color: #4338ca;
+    font-weight: 600;
+    font-size: 17px;
+    overflow: hidden;
+  }
+  
+  .admin-instructors-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .admin-instructors-table th,
+  .admin-instructors-table td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  
+  .admin-instructors-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+  
+  .admin-instructor-search {
+    width: 100%;
+    max-width: 450px;
+    padding: 12px 15px;
+    margin: 20px 0;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    box-sizing: border-box;
+  }
+  
+  .admin-instructors-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }

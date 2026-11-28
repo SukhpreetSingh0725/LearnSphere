@@ -368,6 +368,29 @@ const getPublishedCourseById = async (req, res) => {
     }
 };
 
+// GET ALL COURSES (ADMIN)
+const getAllAdminCourses = async (req, res) => {
+    try {
+        const courses = await Course.find()
+            .populate("instructor", "name email")
+            .sort({ createdAt: -1 });
+
+        res.status(200).json({
+            success: true,
+            total: courses.length,
+            data: courses
+        });
+
+    } catch (error) {
+        console.error("Get all admin courses error:", error.message);
+
+        res.status(500).json({
+            success: false,
+            message: "Unable to fetch all courses"
+        });
+    }
+};
+
 module.exports = {
     createCourse,
     getMyCourses,
@@ -378,5 +401,6 @@ module.exports = {
     approveCourse,
     rejectCourse,
     getPublishedCourses,
-    getPublishedCourseById
+    getPublishedCourseById,
+    getAllAdminCourses
 };
