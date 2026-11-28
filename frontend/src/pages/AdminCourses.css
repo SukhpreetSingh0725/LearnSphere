@@ -228,3 +228,40 @@
   border-color: #fca5a5;
   color: #991b1b;
 }
+
+.admin-empty-state {
+  background: #ffffff;
+  border: 1px dashed #94a3b8;
+  border-radius: 12px;
+  padding: 45px 20px;
+  text-align: center;
+  color: #64748b;
+}
+
+.admin-empty-state h3 {
+  color: #1e293b;
+  margin-bottom: 8px;
+}
+
+/* Responsiveness */
+
+@media (max-width: 600px) {
+  .admin-courses-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-course-filters {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-course-filters input,
+  .admin-course-filters select {
+    width: 100%;
+  }
+
+  .admin-course-list {
+    grid-template-columns: 1fr;
+  }
+}
