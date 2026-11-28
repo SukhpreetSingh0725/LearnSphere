@@ -1,207 +1,28 @@
 
 .instructor-settings {
-    padding: 25px;
+    padding: 30px;
     background: #ffffff;
     border: 1px solid #e2e8f0;
-    border-radius: 14px;
+    border-radius: 16px;
     max-width: 850px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
 }
 
 .settings-header {
-    margin-bottom: 25px;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e2e8f0;
 }
 
 .settings-header h2 {
-    font-size: 24px;
-    color: #1f2937;
-    margin-bottom: 8px;
+    font-size: 25px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 8px;
 }
 
 .settings-header p {
-    color: #6b7280;
-    font-size: 14px;
-}
-
-.settings-form {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.settings-profile-image {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    padding: 20px;
-    background: #f8fafc;
-    border: 1px solid #dbeafe;
-    border-radius: 12px;
-    margin-bottom: 5px;
-}
-
-.settings-avatar {
-    width: 95px;
-    height: 95px;
-    min-width: 95px;
-    border-radius: 50%;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #dbeafe;
-    border: 3px solid #93c5fd;
-    color: #1d4ed8;
-    font-size: 32px;
-    font-weight: 700;
-}
-
-.settings-avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.settings-image-info {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 9px;
-}
-
-.settings-image-info label {
-    display: inline-block;
-    padding: 10px 16px;
-    background: #2563eb;
-    color: #ffffff;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-
-.settings-image-info label:hover {
-    background: #1d4ed8;
-}
-
-.settings-image-info input {
-    display: none;
-}
-
-.settings-image-info small {
     color: #64748b;
-    font-size: 12px;
-}
-
-.settings-field {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.settings-field label {
     font-size: 14px;
-    font-weight: 600;
-    color: #374151;
-}
-
-.settings-field input,
-.settings-field textarea {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
-    font-size: 14px;
-    font-family: inherit;
-    outline: none;
-    transition: border-color 0.2s;
-    box-sizing: border-box;
-}
-
-.settings-field input:focus,
-.settings-field textarea:focus {
-    border-color: #4f46e5;
-}
-
-.settings-field input:disabled {
-    background: #f3f4f6;
-    color: #6b7280;
-    cursor: not-allowed;
-}
-
-.settings-field textarea {
-    resize: vertical;
-}
-
-.settings-field small {
-    color: #9ca3af;
-    font-size: 12px;
-}
-
-.settings-form button {
-    align-self: flex-start;
-    padding: 12px 24px;
-    background: #4f46e5;
-    color: #ffffff;
-    border: none;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-
-.settings-form button:hover {
-    background: #4338ca;
-}
-
-.settings-form button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-.settings-success {
-    color: #15803d;
-    font-size: 14px;
-    background: #f0fdf4;
-    border: 1px solid #bbf7d0;
-    padding: 11px 14px;
-    border-radius: 8px;
-}
-
-.settings-error {
-    color: #dc2626;
-    font-size: 14px;
-    background: #fef2f2;
-    border: 1px solid #fecaca;
-    padding: 11px 14px;
-    border-radius: 8px;
-}
-
-@media (max-width: 600px) {
-    .instructor-settings {
-        padding: 16px;
-    }
-
-    .settings-header h2 {
-        font-size: 21px;
-    }
-
-    .settings-profile-image {
-        align-items: flex-start;
-        gap: 15px;
-        padding: 15px;
-    }
-
-    .settings-avatar {
-        width: 75px;
-        height: 75px;
-        min-width: 75px;
-        font-size: 26px;
-    }
-
-    .settings-image-info label {
-        font-size: 12px;
-        padding: 9px 12px;
-    }
+    margin: 0;
 }
