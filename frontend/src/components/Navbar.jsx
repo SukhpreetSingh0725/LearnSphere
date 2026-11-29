@@ -1,11 +1,32 @@
-
-import { useState } from "react";
-import { NavLink, Link, useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { NavLink, Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 function Navbar() {
     const { user, logout } = useAuth();
     const navigate = useNavigate();
+    const location = useLocation();
+    useEffect(() => {
+        const handleHashScroll = () => {
+            const hash = window.location.hash;
+    
+            if (hash) {
+                const section = document.querySelector(hash);
+    
+                if (section) {
+                    section.scrollIntoView({ behavior: "smooth" });
+                }
+            }
+        };
+    
+        handleHashScroll();
+    
+        window.addEventListener("hashchange", handleHashScroll);
+    
+        return () => {
+            window.removeEventListener("hashchange", handleHashScroll);
+        };
+    }, [location.pathname, location.hash]);
 
     const [showProfileImage, setShowProfileImage] = useState(false);
 

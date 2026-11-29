@@ -379,6 +379,7 @@ const handleUpdateCourse = async () => {
                     <span>{course.level}</span>
                     <span>₹{course.price}</span>
                     <span>⭐ {course.rating || 0}</span>
+                    <span>👥 {course.enrollmentCount || 0} Enrolled</span>
                   </div>
 
                   <div className="course-card-actions">
@@ -388,13 +389,18 @@ const handleUpdateCourse = async () => {
                   >
                     Edit
                   </button>
-                    <button
-                      type="button"
-                      className="delete-course-btn"
-                      onClick={() => handleDeleteCourse(course._id)}
-                    >
-                      Delete
-                    </button>
+                  {(
+                      course.status !== "published" ||
+                      course.enrollmentCount === 0
+                    ) && (
+                      <button
+                        type="button"
+                        className="delete-course-btn"
+                        onClick={() => handleDeleteCourse(course._id)}
+                      >
+                        Delete
+                      </button>
+                    )}
 
                     {course.status === "draft" && (
                       <button

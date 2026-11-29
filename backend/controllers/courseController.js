@@ -1,4 +1,5 @@
 const Course = require("../models/Course");
+const Enrollment = require("../models/Enrollment");
 
 // CREATE COURSE
 const createCourse = async (req, res) => {
@@ -55,10 +56,24 @@ const getMyCourses = async (req, res) => {
             instructor: req.user._id
         }).sort({ createdAt: -1 });
 
+        const coursesWithEnrollments = await Promise.all(
+            courses.map(async (course) => {
+                const enrollmentCount = await Enrollment.countDocuments({
+                    course: course._id,
+                    status: { $in: ["active", "completed"] }
+                });
+
+                return {
+                    ...course.toObject(),
+                    enrollmentCount
+                };
+            })
+        );
+
         res.status(200).json({
             success: true,
             total: courses.length,
-            data: courses
+            data: coursesWithEnrollments
         });
 
     } catch (error) {
@@ -138,11 +153,25 @@ const deleteCourse = async (req, res) => {
             });
         }
 
-        // Allow deletion only for draft or rejected courses
-        if (!["draft", "pending", "rejected"].includes(course.status)) {
+        const enrollmentCount = await Enrollment.countDocuments({
+            course: course._id,
+            status: { $in: ["active", "completed"] }
+        });
+        
+        if (
+            course.status === "published" &&
+            enrollmentCount > 0
+        ) {
             return res.status(400).json({
                 success: false,
-                message: "Only draft, pending, or rejected courses can be deleted"
+                message: "This course cannot be deleted because students are enrolled."
+            });
+        }
+        
+        if (!["draft", "pending", "rejected", "published"].includes(course.status)) {
+            return res.status(400).json({
+                success: false,
+                message: "This course cannot be deleted."
             });
         }
 
