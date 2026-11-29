@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import "./CoursePlayer.css";
 
 
 const parseTranscript = (transcript = "") => {
@@ -49,7 +50,6 @@ function CoursePlayer() {
   const [currentTime, setCurrentTime] = useState(0);
   const [resumePosition, setResumePosition] = useState(0);
   const [transcriptSearch, setTranscriptSearch] = useState("");
-  const [speed, setSpeed] = useState(1);
   const [autoPlayNext, setAutoPlayNext] = useState(true);
   const [progress, setProgress] = useState({
     totalLessons: 0,
@@ -237,11 +237,7 @@ function CoursePlayer() {
     }
   };
 
-  const handleSpeedChange = (e) => {
-    const value = Number(e.target.value);
-    setSpeed(value);
-    if (videoRef.current) videoRef.current.playbackRate = value;
-  };
+
 
   const handleSelectLesson = async (lesson) => {
     setActiveLesson(lesson);
@@ -442,7 +438,7 @@ const handleVideoTimeUpdate = (e) => {
   };
 
   return (
-    <div style={{ padding: "25px" }}>
+    <div className="course-player-page">
       <h1>{course.title}</h1>
       <p>{course.description}</p>
 
@@ -475,8 +471,8 @@ const handleVideoTimeUpdate = (e) => {
         </div>
       </div>
 
-      <div style={{ display: "flex", gap: "25px", marginTop: "25px" }}>
-        <div style={{ flex: 3 }}>
+      <div className="course-player-layout">
+      <div className="course-player-main">
           <h2>{activeLesson?.title || "Select a lesson"}</h2>
 
           {activeLesson?.hasVideo ? (
@@ -489,9 +485,6 @@ const handleVideoTimeUpdate = (e) => {
               onLoadedMetadata={() => {
                 const video = videoRef.current;
                 if (!video) return;
-
-                video.playbackRate = speed;
-
                 // Autoplay when arriving from "next lesson"
                 if (shouldAutoPlayRef.current) {
                   shouldAutoPlayRef.current = false;
@@ -551,18 +544,10 @@ const handleVideoTimeUpdate = (e) => {
           )}
 
           {streamError && <p style={{ color: "#dc2626" }}>{streamError}</p>}
-
           {activeLesson && (
-            <div
-              style={{
-                display: "flex",
-                gap: "12px",
-                alignItems: "center",
-                flexWrap: "wrap",
-                marginTop: "12px",
-              }}
-            >
+            <div className="lesson-controls">
               <button
+                className="lesson-nav-btn"
                 disabled={!prevLesson}
                 onClick={() => prevLesson && handleSelectLesson(prevLesson)}
               >
@@ -570,29 +555,35 @@ const handleVideoTimeUpdate = (e) => {
               </button>
 
               <button
+                className="lesson-nav-btn"
                 disabled={!nextLesson}
                 onClick={() => nextLesson && handleSelectLesson(nextLesson)}
               >
                 Next →
               </button>
 
-              <label>
-                Speed{" "}
-                <select value={speed} onChange={handleSpeedChange}>
-                  {[0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map((rate) => (
-                    <option key={rate} value={rate}>
-                      {rate}x
-                    </option>
-                  ))}
-                </select>
-              </label>
+              {activeLesson.type !== "quiz" && (
+                <button
+                  className={`lesson-complete-btn ${
+                    isActiveLessonCompleted ? "completed" : ""
+                  }`}
+                  onClick={handleCompleteLesson}
+                  disabled={saving}
+                >
+                  {saving
+                    ? "Saving..."
+                    : isActiveLessonCompleted
+                    ? "✓ Completed - Undo"
+                    : "✓ Mark as Completed"}
+                </button>
+              )}
 
-              <label>
+              <label className="autoplay-control">
                 <input
                   type="checkbox"
                   checked={autoPlayNext}
                   onChange={(e) => setAutoPlayNext(e.target.checked)}
-                />{" "}
+                />
                 Autoplay next
               </label>
             </div>
@@ -661,45 +652,31 @@ const handleVideoTimeUpdate = (e) => {
             </div>
           )}
 
-{activeLesson?.resources?.length > 0 && (
-  <div
-    style={{
-      marginTop: "20px",
-      padding: "20px",
-      border: "1px solid #e2e8f0",
-      borderRadius: "10px",
-    }}
-  >
-    <h3>Lesson Resources</h3>
+          {activeLesson?.resources?.length > 0 && (
+            <div className="lesson-info-card lesson-resources">
+              <h3>Lesson Resources</h3>
 
-    {activeLesson.resources.map((resource, index) => (
-      <div key={index} style={{ marginBottom: "10px" }}>
-        <button
-          type="button"
-          onClick={() => handleResourceDownload(resource)}
-          disabled={downloadingResource === resource.url}
-        >
-          {downloadingResource === resource.url
-            ? "Preparing download..."
-            : `Download ${resource.title || "Resource"}`}
-        </button>
+              {activeLesson.resources.map((resource, index) => (
+                <div key={index} className="lesson-resource-item">
+                  <button
+                    type="button"
+                    onClick={() => handleResourceDownload(resource)}
+                    disabled={downloadingResource === resource.url}
+                  >
+                    {downloadingResource === resource.url
+                      ? "Preparing download..."
+                      : `Download ${resource.title || "Resource"}`}
+                  </button>
 
-        <small> ({resource.type})</small>
-      </div>
-    ))}
-  </div>
-)}
+                  <small>{resource.type}</small>
+                </div>
+              ))}
+            </div>
+          )}
+
 
             {course.instructor && (
-              <div
-                style={{
-                  marginTop: "25px",
-                  padding: "20px",
-                  background: "#f8fafc",
-                  border: "1px solid #e2e8f0",
-                  borderRadius: "10px",
-                }}
-              >
+             <div className="lesson-info-card instructor-card">
                 <h3>About the Instructor</h3>
 
                 <div
@@ -729,13 +706,7 @@ const handleVideoTimeUpdate = (e) => {
               </div>
             )}
 
-          <div style={{
-            marginTop: "25px",
-            padding: "20px",
-            background: "#fff",
-            border: "1px solid #e2e8f0",
-            borderRadius: "10px"
-          }}>
+<div className="lesson-info-card faq-card">
             <h3>Frequently Asked Questions</h3>
 
             {faqs.length === 0 ? (
@@ -778,31 +749,10 @@ const handleVideoTimeUpdate = (e) => {
             )}
           </div>
 
-          {activeLesson && activeLesson.type !== "quiz" && (
-            <button
-              onClick={handleCompleteLesson}
-              disabled={saving}
-              style={{
-                marginTop: "15px",
-                padding: "12px 20px",
-                background: isActiveLessonCompleted ? "#64748b" : "#16a34a",
-                color: "#fff",
-                border: "none",
-                borderRadius: "6px",
-                cursor: saving ? "not-allowed" : "pointer",
-              }}
-            >
-              {saving
-                ? "Saving..."
-                : isActiveLessonCompleted
-                ? "✓ Completed - Undo"
-                : "Mark as Completed"}
-            </button>
-          )}
         </div>
 
 
-        <div style={{ flex: 1 }}>
+        <div className="course-player-sidebar">
           <h2>Course Content</h2>
 
           {sections.map((section) => (
@@ -815,7 +765,10 @@ const handleVideoTimeUpdate = (e) => {
                 );
 
                 return (
-                  <button
+                    <button
+                    className={`lesson-sidebar-item ${
+                      activeLesson?._id === lesson._id ? "active" : ""
+                    }`}
                     key={lesson._id}
                     onClick={() => {
                       if (lesson.type === "quiz") {
@@ -832,19 +785,6 @@ const handleVideoTimeUpdate = (e) => {
                       }
 
                       handleSelectLesson(lesson);
-                    }}
-                    style={{
-                      display: "block",
-                      width: "100%",
-                      padding: "12px",
-                      marginBottom: "8px",
-                      cursor: "pointer",
-                      background:
-                        activeLesson?._id === lesson._id
-                          ? "#dbeafe"
-                          : "#f3f4f6",
-                      border: "1px solid #ddd",
-                      textAlign: "left",
                     }}
                   >
                     {isCompleted ? "✓" : "▶"} {lesson.title}
