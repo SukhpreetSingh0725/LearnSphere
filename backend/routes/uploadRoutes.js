@@ -36,7 +36,7 @@ router.post(
 router.post(
     "/profile-image",
     protect,
-    authorizeRoles("instructor", "admin"),
+    authorizeRoles("student", "instructor", "admin"),
     createProfileImageUploadUrl
 );
 
