@@ -182,8 +182,8 @@ select:focus {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px 7%;
-  background-color: #ffffff;
+  padding: 15px 7%;
+  background: #ffffff;
   border-bottom: 1px solid #e2e8f0;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
   position: sticky;
@@ -193,63 +193,102 @@ select:focus {
 
 /* Logo */
 .nav-logo {
-  color: #4f46e5;
+  color: #1e40af;
   font-size: 1.7rem;
   font-weight: 800;
-  margin: 0;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 /* Navigation links */
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: 28px;
 }
 
 .nav-links a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
   color: #475569;
   text-decoration: none;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
-  position: relative;
-  transition: color 0.25s ease;
+  transition: color 0.2s ease;
 }
 
-.nav-links a:hover {
-  color: #4f46e5;
+.nav-links a:hover,
+.nav-links a.active {
+  color: #2563eb;
 }
 
-.nav-links a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -6px;
-  width: 0;
-  height: 2px;
-  background-color: #4f46e5;
-  transition: width 0.7s ease;
+/* Profile link */
+.nav-profile-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
 }
 
-.nav-links a:hover::after {
+.nav-profile-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #dbeafe;
+  color: #1e40af;
+  font-size: 14px;
+  font-weight: 700;
+  border: 1px solid #bfdbfe;
+  flex-shrink: 0;
+}
+
+.nav-profile-avatar img {
   width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Logout button */
+.nav-logout-btn {
+  padding: 9px 17px;
+  background: #1e40af;
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.nav-logout-btn:hover {
+  background: #1e3a8a;
 }
 
 /* Mobile layout */
-@media (max-width: 600px) {
+@media (max-width: 700px) {
   .navbar {
-    padding: 16px 5%;
-    flex-wrap: wrap;
-    gap: 15px;
+      padding: 14px 5%;
+      flex-wrap: wrap;
+      gap: 14px;
   }
 
   .nav-links {
-    gap: 16px;
+      width: 100%;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
   }
 
   .nav-links a {
-    font-size: 14px;
+      font-size: 13px;
   }
 }
+
 
 /* About section */
 .about-section {
@@ -427,4 +466,87 @@ select:focus {
   padding: 50px;
   text-align: center;
   font-size: 18px;
+}
+
+/* Navbar profile image popup */
+.nav-profile-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.nav-profile-picture-button {
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.nav-profile-picture-button:hover .nav-profile-avatar {
+  transform: scale(1.08);
+}
+
+.nav-profile-avatar {
+  transition: transform 0.2s ease;
+}
+
+.profile-image-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(4px);
+}
+
+.profile-image-popup {
+  position: relative;
+  width: 340px;
+  height: 340px;
+  max-width: 85vw;
+  max-height: 85vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #ffffff;
+  border: 4px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+}
+
+.profile-image-popup img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-image-popup > span {
+  font-size: 100px;
+  font-weight: 700;
+  color: #1e40af;
+}
+
+.profile-image-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.profile-image-close:hover {
+  background: #dc2626;
 }
