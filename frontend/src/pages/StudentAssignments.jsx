@@ -1,11 +1,12 @@
-
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams,useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { uploadAssignmentFile } from "../utils/uploadVideo";
+import "./StudentAssignments.css";
 
 function StudentAssignments() {
     const { courseId, lessonId } = useParams();
+    const navigate = useNavigate();
     const { token } = useAuth();
     const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
@@ -65,11 +66,18 @@ function StudentAssignments() {
             setSubmitting(assignment._id);
             setError("");
             setMessage("");
-
             const file = selectedFiles[assignment._id];
             let uploadedFile = {};
-
+            
             if (file) {
+                const maxSize = (assignment.maxFileSize || 5) * 1024 * 1024;
+            
+                if (file.size > maxSize) {
+                    throw new Error(
+                        `File size must not exceed ${assignment.maxFileSize || 5} MB. Your file is ${(file.size / (1024 * 1024)).toFixed(2)} MB.`
+                    );
+                }
+            
                 uploadedFile = await uploadAssignmentFile({
                     file,
                     assignmentId: assignment._id,
@@ -106,7 +114,7 @@ function StudentAssignments() {
 
             await fetchAssignments();
         } catch (err) {
-            setError(err.message);
+            alert(err.message);
         } finally {
             setSubmitting("");
         }
@@ -117,8 +125,16 @@ function StudentAssignments() {
     }
 
     return (
-        <div>
-            <h2>Course Assignments</h2>
+        <div className="student-assignments-page">
+        <button
+            type="button"
+            className="assignment-back-button"
+            onClick={() => navigate(`/learn/${courseId}`)}
+        >
+            ← Back to Course
+        </button>
+    
+        <h2>Course Assignments</h2>
 
             {error && <p>{error}</p>}
             {message && <p>{message}</p>}
@@ -133,7 +149,7 @@ function StudentAssignments() {
                         submission.status === "revision_requested";
 
                     return (
-                        <div key={assignment._id}>
+                        <div className="student-assignment-card" key={assignment._id}>
                             <hr />
                             <h3>{assignment.title}</h3>
                             <p>{assignment.description}</p>
@@ -148,7 +164,7 @@ function StudentAssignments() {
                             </p>
 
                             {submission && (
-                                <div>
+                                <div className="assignment-submission">
                                     <h4>Your Submission</h4>
                                     <p>Status: {submission.status}</p>
                                     <p>
@@ -186,7 +202,7 @@ function StudentAssignments() {
                             )}
 
                             {canSubmit ? (
-                                <div>
+                                    <div className="assignment-submit-form">
                                     <textarea
                                         placeholder="Write your answer here"
                                         value={textResponses[assignment._id] || ""}

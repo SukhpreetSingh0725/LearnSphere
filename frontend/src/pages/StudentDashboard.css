@@ -1,216 +1,324 @@
 
+/* Main Dashboard Layout */
+
 .student-dashboard {
   display: flex;
-  min-height: 80vh;
-  background: #f8fafc;
+  min-height: 85vh;
+  background: #f5f7fb;
+  color: #048ba9;
 }
 
+/* Sidebar */
+
 .student-sidebar {
-  width: 240px;
-  padding: 25px 15px;
-  background: white;
-  border-right: 1px solid #e5e7eb;
+  width: 245px;
+  padding: 28px 18px;
+  background: #c7c7da;
+  border: 3px solid #054394;
   flex-shrink: 0;
+  box-sizing: border-box;
 }
 
 .student-sidebar h2 {
-  margin-bottom: 30px;
-  color: #2563eb;
+  margin: 0 0 38px;
+  padding: 0 10px;
+  color: #0432b0;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
 }
 
 .student-sidebar button {
   display: block;
   width: 100%;
-  padding: 13px;
-  margin-bottom: 10px;
-  border: none;
-  border-radius: 7px;
+  padding: 13px 15px;
+  margin-bottom: 9px;
+  border: 1px solid rgb(99, 63, 141);
+  border-radius: 8px;
   text-align: left;
-  background: transparent;
+  background:#afabbb;
+  color: #000000;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.student-sidebar button:hover {
+  background: #f1f5f9;
+  color: #1e40af;
 }
 
 .student-sidebar button.active {
-  background: #dbeafe;
+  background: #eff6ff;
+  border-color: #024092;
   color: #1d4ed8;
 }
 
+/* Main Content */
+
 .student-main {
   flex: 1;
-  padding: 30px;
   min-width: 0;
+  padding: 34px;
+  box-sizing: border-box;
 }
 
+.student-overview {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Welcome Section */
+
 .student-welcome {
-  margin-bottom: 28px;
+  margin-bottom: 30px;
 }
 
 .student-welcome h1 {
-  margin-bottom: 8px;
-  color: #111827;
+  margin: 0 0 9px;
+  color: #050508;
+  font-size: 30px;
+  font-weight: 750;
+  letter-spacing: -0.6px;
 }
 
 .student-welcome p {
-  color: #6b7280;
+  margin: 0;
+  color: #000000 !important;
+  font-size: 15px;
+  line-height: 1.6;
 }
+
+/* Statistics */
 
 .student-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
-  margin-bottom: 25px;
+  margin-bottom: 26px;
 }
 
 .student-stat-card {
-  padding: 22px;
-  background: white;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
+  padding: 23px;
+  background: #ffffff;
+  border: 1px solid #043370;
+  border-radius: 11px;
+  box-shadow: 0 2px 7px rgba(15, 23, 42, 0.03);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.student-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 17px rgba(15, 23, 42, 0.07);
 }
 
 .student-stat-card h3 {
-  margin-bottom: 8px;
-  font-size: 28px;
+  margin: 0 0 9px;
   color: #2563eb;
+  font-size: 30px;
+  font-weight: 750;
 }
 
 .student-stat-card p {
-  color: #6b7280;
-  font-size: 14px;
+  margin: 0;
+  color: #010203;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
 }
 
+/* Overall Progress */
+
 .student-overall-progress {
-  padding: 24px;
-  margin-bottom: 30px;
-  background: white;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
+  padding: 25px;
+  margin-bottom: 32px;
+  background: #ffffff;
+  border: 1px solid #043b82;
+  border-radius: 11px;
+  box-shadow: 0 2px 7px rgba(15, 23, 42, 0.03);
 }
 
 .student-overall-progress h2 {
-  margin-bottom: 18px;
-  font-size: 19px;
+  margin: 0 0 20px;
+  color: #000000;
+  font-size: 20px;
+  font-weight: 700;
 }
 
 .student-progress-track {
   width: 100%;
-  height: 10px;
+  height: 11px;
   overflow: hidden;
-  background: #e5e7eb;
+  background: #e2e8f0;
   border-radius: 20px;
 }
 
 .student-progress-fill {
   height: 100%;
-  background: #2563eb;
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
   border-radius: 20px;
   transition: width 0.4s ease;
 }
 
 .student-overall-progress p {
-  margin-top: 12px;
-  color: #6b7280;
-  font-size: 13px;
+  margin: 13px 0 0;
+  color: #000000;
+  font-size: 14px;
+  line-height: 1.5;
 }
+
+/* Recent Courses Heading */
 
 .student-section-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 18px;
+  gap: 15px;
+  margin-bottom: 19px;
 }
 
 .student-section-heading h2 {
-  font-size: 21px;
+  margin: 0;
+  color: #000000;
+  font-size: 22px;
+  font-weight: 700;
 }
 
 .student-section-heading button {
-  padding: 9px 15px;
-  border: none;
+  padding: 9px 16px;
+  border: 1px solid #033169;
   border-radius: 7px;
-  background: #dbeafe;
+  background: #eff6ff;
   color: #1d4ed8;
+  font-size: 13px;
+  font-weight: 650;
   cursor: pointer;
+  transition: 0.2s ease;
 }
+
+.student-section-heading button:hover {
+  background: #dbeafe;
+  border-color: #002c5d;
+}
+
+/* Course Cards */
 
 .student-recent-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 21px;
 }
 
 .student-recent-card {
   overflow: hidden;
-  background: white;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  transition: transform 0.2s, box-shadow 0.2s;
+  background: #ffffff;
+  border: 1px solid #074495;
+  border-radius: 11px;
+  box-shadow: 0 2px 7px rgba(15, 23, 42, 0.03);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .student-recent-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.07);
+  transform: translateY(-4px);
+  box-shadow: 0 9px 22px rgba(15, 23, 42, 0.09);
 }
 
 .student-recent-card img {
+  display: block;
   width: 100%;
-  height: 155px;
+  height: 165px;
   object-fit: cover;
+  background: #e2e8f0;
 }
 
 .student-recent-card > div {
-  padding: 17px;
+  padding: 19px;
 }
 
 .student-recent-card h3 {
-  margin-bottom: 10px;
+  margin: 0 0 11px;
+  color: #030509;
   font-size: 17px;
+  font-weight: 700;
+  line-height: 1.45;
 }
 
 .student-recent-card p {
-  margin-bottom: 10px;
-  color: #6b7280;
+  margin: 0 0 12px;
+  color: #000000;
   font-size: 13px;
+  line-height: 1.5;
 }
 
 .student-recent-card button {
   width: 100%;
-  padding: 11px;
-  margin-top: 14px;
-  border: none;
+  padding: 11px 14px;
+  margin-top: 17px;
+  border: 1px solid #2563eb;
   border-radius: 7px;
   background: #2563eb;
-  color: white;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 650;
   cursor: pointer;
+  transition: 0.2s ease;
 }
 
 .student-recent-card button:hover {
   background: #1d4ed8;
+  border-color: #1d4ed8;
 }
 
+/* Empty State */
+
 .student-empty {
-  padding: 40px 20px;
+  padding: 48px 20px;
   text-align: center;
-  background: white;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
+  background: #ffffff;
+  border: 1px dashed #010408;
+  border-radius: 11px;
+}
+
+.student-empty h3 {
+  margin: 0;
+  color: #000000;
+  font-size: 19px;
 }
 
 .student-empty p {
-  margin-top: 8px;
-  color: #6b7280;
+  margin: 10px 0 0;
+  color: #000000;
+  font-size: 14px;
 }
+
+/* Error */
 
 .student-dashboard-error {
-  color: #dc2626;
-  padding: 15px;
+  padding: 16px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
 }
 
-@media (max-width: 1000px) {
+/* Tablet */
+
+@media (max-width: 1050px) {
+  .student-sidebar {
+    width: 215px;
+  }
+
+  .student-main {
+    padding: 25px;
+  }
+
   .student-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Mobile */
 
 @media (max-width: 650px) {
   .student-dashboard {
@@ -219,27 +327,64 @@
 
   .student-sidebar {
     width: 100%;
-    box-sizing: border-box;
+    padding: 15px;
+    border-right: none;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .student-sidebar h2 {
+    margin: 0 0 13px;
+    padding: 0 5px;
+    font-size: 22px;
+  }
+
+  .student-sidebar button {
+    display: inline-block;
+    width: auto;
+    margin: 0 7px 0 0;
+    padding: 10px 15px;
   }
 
   .student-main {
-    padding: 15px;
+    padding: 20px 15px;
+  }
+
+  .student-welcome h1 {
+    font-size: 25px;
   }
 
   .student-stats {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
 
   .student-stat-card {
-    padding: 16px;
+    padding: 17px;
   }
 
   .student-stat-card h3 {
-    font-size: 23px;
+    font-size: 25px;
+  }
+
+  .student-overall-progress {
+    padding: 19px;
+  }
+
+  .student-section-heading h2 {
+    font-size: 19px;
+  }
+
+  .student-recent-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .student-stats {
+    grid-template-columns: 1fr;
   }
 
   .student-section-heading {
-    gap: 10px;
+    align-items: flex-start;
   }
 }

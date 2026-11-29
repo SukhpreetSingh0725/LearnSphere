@@ -1,0 +1,231 @@
+
+/* Student Assignments Page */
+
+.student-assignments-page {
+    max-width: 1100px;
+    min-height: 80vh;
+    margin: 30px auto;
+    padding: 30px;
+    box-sizing: border-box;
+    color: #000000;
+    background: #f8fafc;
+    border-radius: 12px;
+  }
+  
+  .student-assignments-page > h2 {
+    margin: 0 0 25px;
+    color: #172554;
+    font-size: 27px;
+    font-weight: 750;
+  }
+  
+  /* Assignment Cards */
+  
+  .student-assignment-card {
+    padding: 25px;
+    margin-bottom: 22px;
+    background: #ffffff;
+    border: 1px solid #04479d;
+    border-radius: 11px;
+    box-shadow: 0 2px 7px rgba(15, 23, 42, 0.04);
+  }
+  
+  .student-assignment-card > h3 {
+    margin: 0 0 14px;
+    color: #1e293b;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  
+  .student-assignment-card > p {
+    margin: 10px 0;
+    color: #12161b;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  
+  /* Submission Details */
+  
+  .assignment-submission {
+    padding: 20px;
+    margin: 22px 0;
+    background: #f0fdf4;
+    border: 1px solid #097930;
+    border-radius: 9px;
+  }
+  
+  .assignment-submission h4 {
+    margin: 0 0 15px;
+    color: #166534;
+    font-size: 17px;
+  }
+  
+  .assignment-submission p {
+    margin: 9px 0;
+    color: #0f1216;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  
+  /* Submission Form */
+  
+  .assignment-submit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 22px;
+    margin-top: 22px;
+    background: #f8fafc;
+    border: 1px solid #04090e;
+    border-radius: 9px;
+  }
+  
+  .assignment-submit-form textarea {
+    width: 100%;
+    min-height: 140px;
+    padding: 14px;
+    box-sizing: border-box;
+    resize: vertical;
+    border: 1px solid #03080e;
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  
+  .assignment-submit-form textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  }
+  
+  .assignment-submit-form textarea::placeholder {
+    color: #94a3b8;
+  }
+  
+  /* File Input */
+  
+  .assignment-submit-form input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px dashed #053061;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #475569;
+    font-family: inherit;
+    font-size: 13px;
+  }
+  
+  .assignment-submit-form input[type="file"]::file-selector-button {
+    padding: 8px 13px;
+    margin-right: 12px;
+    border: none;
+    border-radius: 6px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  
+  /* Selected File */
+  
+  .assignment-submit-form > div p {
+    margin: 0 0 8px;
+    color: #475569;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  
+  /* Buttons */
+  
+  .student-assignments-page button {
+    padding: 10px 17px;
+    border: 1px solid #2563eb;
+    border-radius: 7px;
+    background: #2563eb;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  
+  .student-assignments-page button:hover:not(:disabled) {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+  }
+  
+  .student-assignments-page button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  .assignment-submission button {
+    margin-top: 8px;
+  }
+  
+  /* Feedback Messages */
+  
+  .student-assignments-page > p {
+    line-height: 1.6;
+  }
+  
+  .student-assignments-page > p:empty {
+    display: none;
+  }
+  
+  /* Responsive */
+  
+  @media (max-width: 700px) {
+    .student-assignments-page {
+      margin: 12px;
+      padding: 20px;
+    }
+  
+    .student-assignments-page > h2 {
+      font-size: 23px;
+    }
+  
+    .student-assignment-card {
+      padding: 18px;
+    }
+  
+    .assignment-submit-form {
+      padding: 16px;
+    }
+  }
+  
+  @media (max-width: 420px) {
+    .student-assignments-page {
+      margin: 8px;
+      padding: 14px;
+    }
+  
+    .student-assignment-card {
+      padding: 14px;
+    }
+  
+    .student-assignment-card > h3 {
+      font-size: 18px;
+    }
+  
+    .student-assignments-page button {
+      max-width: 100%;
+    }
+  }
+  
+  .assignment-back-button {
+    margin-bottom: 22px;
+    background: #ffffff !important;
+    color: #2563eb !important;
+    border: 1px solid #024699 !important;
+  }
+  
+  .assignment-back-button:hover {
+    background: #eff6ff !important;
+    border-color: #2563eb !important;
+  }
