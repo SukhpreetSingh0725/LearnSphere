@@ -20,6 +20,7 @@ import AdminDashboard from "./pages/AdminDashboard";
 import CoursePlayer from "./pages/CoursePlayer";
 import StudentQuizAttempt from "./pages/StudentQuizAttempt";
 import StudentAssignments from "./pages/StudentAssignments";
+import Profile from "./pages/Profile";
 
 
 
@@ -216,6 +217,17 @@ function App() {
     path="/admin/dashboard"
     element={<AdminDashboard />}
   />
+</Route>
+
+{/* Shared Profile route */}
+<Route
+  element={
+    <ProtectedRoute
+      allowedRoles={["student", "instructor", "admin"]}
+    />
+  }
+>
+  <Route path="/profile" element={<Profile />} />
 </Route>
 
       {/* Unknown routes */}

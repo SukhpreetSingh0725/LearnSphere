@@ -54,10 +54,16 @@ export const AuthProvider = ({ children }) => {
     setToken(null);
     setUser(null);
   };
+  const updateUser = (userData) => {
+    setUser((prev) => ({
+      ...prev,
+      ...userData
+    }));
+  };
 
   return (
     <AuthContext.Provider
-      value={{ user, token, loading, login, logout }}
+    value={{ user, token, loading, login, logout, updateUser }}
     >
       {children}
     </AuthContext.Provider>
