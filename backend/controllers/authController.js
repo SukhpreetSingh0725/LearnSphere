@@ -1,6 +1,7 @@
 const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const { supabase } = require("../config/storage");
 
 // Generate JWT token
 const generateToken = (userId) => {
@@ -206,7 +207,7 @@ const getMe = async (req, res) => {
 const updateProfile = async (req, res) => {
     try {
         const { name, bio, profileImage } = req.body;
-
+        const oldProfileImage = req.user.profileImage;
         const updates = {};
 
         if (name !== undefined) {
@@ -254,6 +255,43 @@ const updateProfile = async (req, res) => {
             { $set: updates },
             { new: true, runValidators: true }
         ).select("-passwordHash");
+        
+        // Delete previous profile image after successful update
+        if (
+            profileImage !== undefined &&
+            oldProfileImage &&
+            oldProfileImage !== profileImage.trim()
+        ) {
+            try {
+                const oldUrl = new URL(oldProfileImage);
+                const storageUrl = new URL(process.env.SUPABASE_URL);
+
+                const bucketPrefix = "/storage/v1/object/public/profiles/";
+
+                if (
+                    oldUrl.origin === storageUrl.origin &&
+                    oldUrl.pathname.startsWith(bucketPrefix)
+                ) {
+                    const oldKey = decodeURIComponent(
+                        oldUrl.pathname.slice(bucketPrefix.length)
+                    );
+
+                    const userFolder = `profiles/${req.user._id}/`;
+
+                    if (oldKey.startsWith(userFolder)) {
+                        const { error } = await supabase.storage
+                            .from("profiles")
+                            .remove([oldKey]);
+
+                        if (error) {
+                            console.error("Old profile image deletion error:", error.message);
+                        }
+                    }
+                }
+            } catch (deleteError) {
+                console.error("Old profile image cleanup error:", deleteError.message);
+            }
+        }
 
         res.status(200).json({
             success: true,
