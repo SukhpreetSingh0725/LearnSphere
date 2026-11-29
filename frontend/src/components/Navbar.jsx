@@ -1,49 +1,128 @@
-import { Link, useNavigate } from "react-router-dom";
+
+import { useState } from "react";
+import { NavLink, Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 function Navbar() {
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
+    const { user, logout } = useAuth();
+    const navigate = useNavigate();
 
-  const handleLogout = () => {
-    logout();
-    navigate("/login");
-  };
+    const [showProfileImage, setShowProfileImage] = useState(false);
 
-  const dashboardPath = user
-    ? `/${user.role}/dashboard`
-    : "/login";
+    const handleLogout = () => {
+        logout();
+        navigate("/login");
+    };
 
-  return (
-    <nav className="navbar">
-      <Link to="/" className="nav-logo">
-        LearnSphere
-      </Link>
+    const dashboardPath = user
+        ? `/${user.role}/dashboard`
+        : "/login";
 
-      <div className="nav-links">
-        <Link to="/">Home</Link>
-        <Link to="/#courses">Courses</Link>
-        <Link to="/#about">About</Link>
+    const getInitial = () => {
+        return user?.name?.charAt(0)?.toUpperCase() || "U";
+    };
 
-        {user ? (
-          <>
-            <Link to={dashboardPath}>Dashboard</Link>
-            <button
-              className="nav-logout-btn"
-              onClick={handleLogout}
-            >
-              Logout
-            </button>
-          </>
-        ) : (
-          <>
-            <Link to="/login">Login</Link>
-            <Link to="/signup">Sign Up</Link>
-          </>
-        )}
-      </div>
-    </nav>
-  );
+    return (
+        <>
+            <nav className="navbar">
+                <Link to="/" className="nav-logo">
+                    LearnSphere
+                </Link>
+
+                <div className="nav-links">
+                    <NavLink to="/" end>
+                        Home
+                    </NavLink>
+
+                    <Link to="/#courses">
+                        Courses
+                    </Link>
+
+                    <Link to="/#about">
+                        About
+                    </Link>
+
+                    {user ? (
+                        <>
+                            <NavLink to={dashboardPath}>
+                                Dashboard
+                            </NavLink>
+
+                            <div className="nav-profile-link">
+                                <button
+                                    type="button"
+                                    className="nav-profile-picture-button"
+                                    onClick={() => setShowProfileImage(true)}
+                                    aria-label="View profile picture"
+                                >
+                                    <div className="nav-profile-avatar">
+                                        {user.profileImage ? (
+                                            <img
+                                                src={user.profileImage}
+                                                alt="Profile"
+                                            />
+                                        ) : (
+                                            <span>{getInitial()}</span>
+                                        )}
+                                    </div>
+                                </button>
+
+                                <NavLink to="/profile">
+                                    Profile
+                                </NavLink>
+                            </div>
+
+                            <button
+                                className="nav-logout-btn"
+                                onClick={handleLogout}
+                            >
+                                Logout
+                            </button>
+                        </>
+                    ) : (
+                        <>
+                            <NavLink to="/login">
+                                Login
+                            </NavLink>
+
+                            <NavLink to="/signup">
+                                Sign Up
+                            </NavLink>
+                        </>
+                    )}
+                </div>
+            </nav>
+
+            {showProfileImage && user && (
+                <div
+                    className="profile-image-overlay"
+                    onClick={() => setShowProfileImage(false)}
+                >
+                    <div
+                        className="profile-image-popup"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <button
+                            className="profile-image-close"
+                            onClick={() => setShowProfileImage(false)}
+                            aria-label="Close"
+                        >
+                            &times;
+                        </button>
+
+                        {user.profileImage ? (
+                            <img
+                                src={user.profileImage}
+                                alt="Profile picture"
+                            />
+                        ) : (
+                            <span>{getInitial()}</span>
+                        )}
+                    </div>
+                </div>
+            )}
+        </>
+    );
 }
 
 export default Navbar;
