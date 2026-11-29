@@ -26,19 +26,19 @@
 }
 
 .admin-courses-header p {
-  color: #334155;
+  color: #020305 !important;
   font-size: 14px;
   margin: 0;
 }
 
 .admin-course-count {
   background: #ffffff;
-  border: 1px solid #93a9c5;
-  color: #1e3a8a;
+  border: 1px solid rgb(2, 80, 133);
+  color: #0b297a;
   padding: 9px 15px;
   border-radius: 8px;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 800;
   white-space: nowrap;
 }
 
@@ -48,34 +48,41 @@
 .admin-course-filters {
   display: flex;
   align-items: center;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 15px;
   padding: 16px;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
   background: #ffffff;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #012c61;
   border-radius: 12px;
+}
+
+.admin-course-filters input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.admin-course-filters select {
+  min-width: 145px;
 }
 
 .admin-course-filters input,
 .admin-course-filters select {
   height: 42px;
   padding: 0 13px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #002654;
   border-radius: 7px;
   background: #ffffff;
-  color: #334155;
+  margin-top: 10px;
+  color: #000000;
   font-size: 13px;
   outline: none;
 }
 
-.admin-course-filters input {
-  flex: 1;
-  min-width: 0;
-}
 
 .admin-course-filters input:focus,
 .admin-course-filters select:focus {
-  border-color: #2563eb;
+  border-color: #053395;
   box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
 }
 
@@ -89,7 +96,7 @@
 
 .admin-course-card {
   background: #ffffff;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #022a5a;
   border-radius: 12px;
   padding: 22px;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
@@ -97,7 +104,7 @@
 }
 
 .admin-course-card:hover {
-  border-color: #94a3b8;
+  border-color: #2563eb;
   box-shadow: 0 5px 16px rgba(15, 23, 42, 0.07);
 }
 
@@ -111,28 +118,28 @@
 
 .admin-course-category {
   background: #eff6ff;
-  border: 1px solid #bfdbfe;
+  border: 1px solid #0550ac;
   color: #1e40af;
   padding: 6px 11px;
   border-radius: 6px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 650;
 }
 
 .admin-course-status {
   background: #fef3c7;
-  border: 1px solid #fcd34d;
+  border: 1px solid #c99c08;
   color: #92400e;
   padding: 6px 10px;
   border-radius: 20px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   text-transform: capitalize;
   white-space: nowrap;
 }
 
 .admin-course-card h3 {
-  color: #172554;
+  color: #03050a;
   font-size: 19px;
   font-weight: 700;
   margin: 0 0 12px;
@@ -140,7 +147,7 @@
 }
 
 .admin-course-description {
-  color: #475569;
+  color: #040609;
   font-size: 13px;
   line-height: 1.6;
   margin-bottom: 18px;
@@ -162,13 +169,13 @@
 }
 
 .admin-course-info span {
-  color: #64748b;
-  font-size: 11px;
+  color: #475569;
+  font-size: 12px;
   font-weight: 600;
 }
 
 .admin-course-info strong {
-  color: #1e293b;
+  color: #000000;
   font-size: 13px;
   font-weight: 650;
   overflow-wrap: anywhere;
@@ -219,27 +226,27 @@
 
 .admin-message-success {
   background: #dcfce7;
-  border-color: #86efac;
+  border-color: #06b646;
   color: #166534;
 }
 
 .admin-message-error {
   background: #fee2e2;
-  border-color: #fca5a5;
+  border-color: #f71b1b;
   color: #991b1b;
 }
 
 .admin-empty-state {
   background: #ffffff;
-  border: 1px dashed #94a3b8;
+  border: 1px dashed #0044a3;
   border-radius: 12px;
   padding: 45px 20px;
   text-align: center;
-  color: #64748b;
+  color: #010408;
 }
 
 .admin-empty-state h3 {
-  color: #1e293b;
+  color: #010305;
   margin-bottom: 8px;
 }
 

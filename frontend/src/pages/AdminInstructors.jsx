@@ -7,71 +7,105 @@ function AdminInstructors() {
 
   const [instructors, setInstructors] = useState([]);
   const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    const fetchInstructors = async () => {
-      try {
-        const response = await fetch(
-          "http://localhost:5000/api/admin/users/instructors",
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
-
-        const data = await response.json();
-
-        if (!response.ok || !data.success) {
-          throw new Error(data.message || "Failed to fetch instructors");
+  const fetchInstructors = async () => {
+    try {
+      setLoading(true);
+      setError("");
+  
+      const response = await fetch(
+        "http://localhost:5000/api/admin/users/instructors",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         }
-
-        setInstructors(data.data);
-      } catch (error) {
-        setError(error.message);
-      } finally {
-        setLoading(false);
+      );
+  
+      const data = await response.json();
+  
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Failed to fetch instructors");
       }
-    };
-
+  
+      setInstructors(data.data);
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+  
+  useEffect(() => {
     if (token) {
       fetchInstructors();
     }
   }, [token]);
 
-  const filteredInstructors = instructors.filter((instructor) =>
-    `${instructor.name} ${instructor.email}`
+  const filteredInstructors = instructors.filter((instructor) => {
+    const matchesSearch = `${instructor.name} ${instructor.email}`
       .toLowerCase()
-      .includes(search.toLowerCase())
-  );
+      .includes(search.toLowerCase());
+  
+    const matchesStatus =
+      statusFilter === "all" ||
+      (statusFilter === "active" && instructor.isActive) ||
+      (statusFilter === "inactive" && !instructor.isActive);
+  
+    return matchesSearch && matchesStatus;
+  });
 
   if (loading) return <p>Loading instructors...</p>;
 
   return (
     <div className="admin-instructors">
-      <div className="admin-instructors-header">
-        <div>
-          <h2>All Instructors</h2>
-          <p>View instructor profiles and teaching performance.</p>
-        </div>
-
-        <span>Total Instructors: {instructors.length}</span>
+     <div className="admin-instructors-header">
+      <div>
+        <h2>All Instructors</h2>
+        <p>View instructor profiles and teaching performance.</p>
       </div>
+
+      <div className="admin-instructors-header-actions">
+        <span>Total Instructors: {instructors.length}</span>
+        <button onClick={fetchInstructors} disabled={loading}>
+          {loading ? "Refreshing..." : "Refresh"}
+        </button>
+      </div>
+    </div>
 
       {error && <p className="admin-error">{error}</p>}
 
-      <input
-        type="text"
-        placeholder="Search instructor by name or email..."
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        className="admin-instructor-search"
-      />
+      <div className="admin-instructor-filters">
+        <input
+          type="text"
+          placeholder="Search instructor by name or email..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="admin-instructor-search"
+        />
+
+        <select
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value)}
+        >
+          <option value="all">All Status</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+      </div>
 
       {!error && filteredInstructors.length === 0 ? (
-        <p>No instructors found.</p>
+        <div className="admin-instructors-empty">
+        <h3>No Instructors Found</h3>
+        <p>
+          {search || statusFilter !== "all"
+            ? "Try changing your search or status filter."
+            : "No instructors have registered yet."}
+        </p>
+      </div>
       ) : (
         <div className="admin-instructors-table-wrapper">
           <table className="admin-instructors-table">

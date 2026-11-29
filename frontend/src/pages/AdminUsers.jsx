@@ -91,6 +91,13 @@ function AdminUsers() {
   };
 
   const handleStatusChange = async (userId, currentStatus) => {
+    const action = currentStatus ? "deactivate" : "activate";
+
+const confirmed = window.confirm(
+  `Are you sure you want to ${action} this user account?`
+);
+
+if (!confirmed) return;
     try {
       setUpdatingId(userId);
       setError("");

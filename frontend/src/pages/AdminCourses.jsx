@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import "./AdminCourses.css";
@@ -12,6 +11,8 @@ function AdminCourses() {
   const [message, setMessage] = useState("");
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
+const [levelFilter, setLevelFilter] = useState("all");
+const [priceFilter, setPriceFilter] = useState("all");
 
   const fetchCourses = async () => {
     try {
@@ -111,16 +112,25 @@ function AdminCourses() {
 
   const filteredCourses = courses.filter((course) => {
     const searchText = search.toLowerCase();
-
+  
     const matchesSearch =
       course.title?.toLowerCase().includes(searchText) ||
       course.instructor?.name?.toLowerCase().includes(searchText) ||
       course.instructor?.email?.toLowerCase().includes(searchText);
-
+  
     const matchesStatus =
       statusFilter === "all" || course.status === statusFilter;
-
-    return matchesSearch && matchesStatus;
+  
+    const matchesLevel =
+      levelFilter === "all" ||
+      course.level?.toLowerCase() === levelFilter;
+  
+    const matchesPrice =
+      priceFilter === "all" ||
+      (priceFilter === "free" && Number(course.price) === 0) ||
+      (priceFilter === "paid" && Number(course.price) > 0);
+  
+    return matchesSearch && matchesStatus && matchesLevel && matchesPrice;
   });
 
   const pendingCount = courses.filter(
@@ -174,6 +184,25 @@ function AdminCourses() {
           <option value="rejected">Rejected</option>
           <option value="draft">Draft</option>
         </select>
+
+        <select
+  value={levelFilter}
+  onChange={(e) => setLevelFilter(e.target.value)}
+>
+  <option value="all">All Levels</option>
+  <option value="beginner">Beginner</option>
+  <option value="intermediate">Intermediate</option>
+  <option value="advanced">Advanced</option>
+</select>
+
+<select
+  value={priceFilter}
+  onChange={(e) => setPriceFilter(e.target.value)}
+>
+  <option value="all">All Prices</option>
+  <option value="free">Free</option>
+  <option value="paid">Paid</option>
+</select>
       </div>
 
       {filteredCourses.length === 0 ? (
