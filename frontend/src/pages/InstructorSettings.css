@@ -1,17 +1,19 @@
-
 .instructor-settings {
     padding: 30px;
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 2px solid #063c7e;
     border-radius: 16px;
     max-width: 850px;
-    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    width: 100%;
+    margin: 40px auto;
+    box-sizing: border-box;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
 }
 
 .settings-header {
     margin-bottom: 28px;
     padding-bottom: 20px;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid #0d356b;
 }
 
 .settings-header h2 {
@@ -22,7 +24,7 @@
 }
 
 .settings-header p {
-    color: #64748b;
+    color: #010306 !important;
     font-size: 14px;
     margin: 0;
 }
@@ -35,7 +37,7 @@
     gap: 24px;
     padding: 24px;
     background: linear-gradient(135deg, #eff6ff, #f8fafc);
-    border: 1px solid #bfdbfe;
+    border: 1px solid #063064;
     border-radius: 14px;
     margin-bottom: 5px;
 }
@@ -94,7 +96,7 @@
 }
 
 .settings-image-info small {
-    color: #64748b;
+    color: #000000 !important;
     font-size: 12px;
 }
 
@@ -113,18 +115,18 @@
 .settings-field label {
     font-size: 14px;
     font-weight: 650;
-    color: #334155;
+    color: #000000 !important;
 }
 
 .settings-field input,
 .settings-field textarea {
     width: 100%;
     padding: 13px 15px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #07346a;
     border-radius: 9px;
     font-size: 14px;
     font-family: inherit;
-    color: #1e293b;
+    color: #000000;
     background: #ffffff;
     outline: none;
     transition: all 0.2s ease;
@@ -133,7 +135,7 @@
 
 .settings-field input:hover,
 .settings-field textarea:hover {
-    border-color: #94a3b8;
+    border-color: #0c4391;
 }
 
 .settings-field input:focus,
@@ -144,8 +146,8 @@
 
 .settings-field input:disabled {
     background: #f1f5f9;
-    color: #64748b;
-    border-color: #e2e8f0;
+    color: #32425a;
+    border-color: #083166;
     cursor: not-allowed;
 }
 
@@ -156,8 +158,8 @@
 }
 
 .settings-field small {
-    color: #94a3b8;
-    font-size: 12px;
+    color: #020406;
+    font-size: 14px;
 }
 
 .settings-form button {
@@ -196,7 +198,7 @@
     font-size: 13px;
     font-weight: 500;
     background: #f0fdf4;
-    border: 1px solid #bbf7d0;
+    border: 1px solid #0a8134;
     padding: 12px 15px;
     border-radius: 9px;
     margin: 0;
@@ -207,7 +209,7 @@
     font-size: 13px;
     font-weight: 500;
     background: #fef2f2;
-    border: 1px solid #fecaca;
+    border: 1px solid #df1d1d;
     padding: 12px 15px;
     border-radius: 9px;
     margin: 0;

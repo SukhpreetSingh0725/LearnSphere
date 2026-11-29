@@ -7,7 +7,7 @@ import "./InstructorSettings.css";
 const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 const InstructorSettings = () => {
-    const { token } = useAuth();
+    const { token, updateUser } = useAuth();
 
     const [formData, setFormData] = useState({
         name: "",
@@ -133,7 +133,9 @@ const InstructorSettings = () => {
                 ...prev,
                 ...data.data
             }));
-
+            
+            updateUser(data.data);
+            
             setMessage("Profile updated successfully!");
         } catch (err) {
             setError(err.message);
@@ -148,6 +150,20 @@ const InstructorSettings = () => {
 
     return (
         <div className="instructor-settings">
+            {message && (
+                <div className="profile-toast profile-toast-success">
+                    <span>✓</span>
+                    {message}
+                </div>
+            )}
+    
+            {error && (
+                <div className="profile-toast profile-toast-error">
+                    <span>!</span>
+                    {error}
+                </div>
+            )}
+    
             <div className="settings-header">
                 <h2>Account Settings</h2>
                 <p>Manage your instructor profile information.</p>
@@ -220,14 +236,6 @@ const InstructorSettings = () => {
                         placeholder="Tell students about yourself..."
                     />
                 </div>
-
-                {message && (
-                    <p className="settings-success">{message}</p>
-                )}
-
-                {error && (
-                    <p className="settings-error">{error}</p>
-                )}
 
                 <button type="submit" disabled={saving || uploading}>
                     {saving ? "Saving..." : "Save Changes"}
