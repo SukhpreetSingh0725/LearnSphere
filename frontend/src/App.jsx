@@ -21,6 +21,7 @@ import CoursePlayer from "./pages/CoursePlayer";
 import StudentQuizAttempt from "./pages/StudentQuizAttempt";
 import StudentAssignments from "./pages/StudentAssignments";
 import Profile from "./pages/Profile";
+import StudentQuizTake from "./pages/StudentQuizTake";
 
 
 
@@ -193,6 +194,11 @@ function App() {
           <Route
             path="/learn/:courseId/quiz/:quizId"
             element={<StudentQuizAttempt />}
+          />
+
+          <Route
+            path="/learn/:courseId/quiz/:quizId/attempt"
+            element={<StudentQuizTake />}
           />
           <Route
             path="/learn/:courseId/assignments"
