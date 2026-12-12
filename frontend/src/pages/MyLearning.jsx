@@ -240,20 +240,30 @@ const downloadCertificate = async (courseId) => {
                   </span>
 
                   {percentage === 100 && progress.totalLessons > 0 ? (
-                    <button
-                      onClick={() => downloadCertificate(item.course?._id)}
-                    >
-                      Download Certificate
-                    </button>
-                  ) : (
-                    <button
-                      onClick={() => {
-                        window.location.href = `/learn/${item.course?._id}`;
-                      }}
-                    >
-                      Continue Learning
-                    </button>
-                  )}
+                      <>
+                        <button
+                          onClick={() => {
+                            window.location.href = `/learn/${item.course?._id}`;
+                          }}
+                        >
+                          Review Course
+                        </button>
+
+                        <button
+                          onClick={() => downloadCertificate(item.course?._id)}
+                        >
+                          Download Certificate
+                        </button>
+                      </>
+                    ) : (
+                      <button
+                        onClick={() => {
+                          window.location.href = `/learn/${item.course?._id}`;
+                        }}
+                      >
+                        Continue Learning
+                      </button>
+                    )}
                 </div>
               </div>
             );
