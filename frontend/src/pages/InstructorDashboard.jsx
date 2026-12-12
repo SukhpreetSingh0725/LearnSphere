@@ -9,6 +9,8 @@ import InstructorAnalytics from "./InstructorAnalytics";
 import InstructorSettings from "./InstructorSettings";
 import InstructorQuizzes from "./InstructorQuizzes";
 import InstructorAssignments from "./InstructorAssignments";
+import InstructorQuestions from "./InstructorQuestions";
+import InstructorAnnouncements from "./InstructorAnnouncements";
 
 function InstructorDashboard() {
   const { token, user } = useAuth();
@@ -55,9 +57,12 @@ useEffect(() => {
     "Curriculum Builder",
     "Quiz Management",
     "Assignment Management",
+    "Q&A Management",
+    "Announcements",
     "Students",
     "Analytics",
     "Settings",
+    
   ];
 
   return (
@@ -185,6 +190,8 @@ useEffect(() => {
           {activeTab === "Quiz Management" && <InstructorQuizzes />}
           {activeTab === "Assignment Management" && <InstructorAssignments />}
           {activeTab === "Students" && <Students />}
+          {activeTab === "Q&A Management" && <InstructorQuestions />}
+          {activeTab === "Announcements" && <InstructorAnnouncements />}
           {activeTab === "Analytics" && <InstructorAnalytics />}
           {activeTab === "Settings" && <InstructorSettings />}
 
