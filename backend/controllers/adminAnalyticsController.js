@@ -1,6 +1,8 @@
 const User = require("../models/User");
 const Course = require("../models/Course");
 const Enrollment = require("../models/Enrollment");
+const Payment = require("../models/Payment");
+
 
 const getAdminAnalytics = async (req, res) => {
   try {
@@ -26,6 +28,21 @@ const getAdminAnalytics = async (req, res) => {
       Enrollment.countDocuments({ status: "cancelled" }),
     ]);
 
+    const revenueData = await Payment.aggregate([
+      {
+        $match: {
+          status: "paid",
+        },
+      },
+      {
+        $group: {
+          _id: "$currency",
+          totalRevenue: { $sum: "$amount" },
+          totalPayments: { $sum: 1 },
+        },
+      },
+    ]);
+
     res.status(200).json({
       success: true,
       data: {
@@ -44,6 +61,11 @@ const getAdminAnalytics = async (req, res) => {
           completedEnrollments,
           cancelledEnrollments,
         },
+        revenue: revenueData.map((item) => ({
+          currency: item._id,
+          totalRevenue: item.totalRevenue,
+          totalPayments: item.totalPayments,
+        })),
       },
     });
   } catch (error) {
