@@ -47,6 +47,12 @@ function CoursePlayer() {
   const [completedLessonIds, setCompletedLessonIds] = useState([]);
   const [faqs, setFaqs] = useState([]);
   const [openFAQ, setOpenFAQ] = useState(null);
+  const [announcements, setAnnouncements] = useState([]);
+  const [announcementError, setAnnouncementError] = useState("");
+  const [questions, setQuestions] = useState([]);
+  const [newQuestion, setNewQuestion] = useState("");
+  const [questionLoading, setQuestionLoading] = useState(false);
+  const [questionError, setQuestionError] = useState("");
   const [currentTime, setCurrentTime] = useState(0);
   const [resumePosition, setResumePosition] = useState(0);
   const [transcriptSearch, setTranscriptSearch] = useState("");
@@ -69,7 +75,8 @@ function CoursePlayer() {
         const [
           curriculumResponse,
           progressResponse,
-          faqResponse
+          faqResponse,
+          announcementResponse
         ] = await Promise.all([
           fetch(`${API}/api/courses/${courseId}/learn`, {
             headers: {
@@ -90,12 +97,20 @@ function CoursePlayer() {
               Authorization: `Bearer ${token}`,
             },
             cache: "no-store",
-          })
+          }),
+          
+            fetch(`${API}/api/announcements/${courseId}`, {
+              headers: {
+                Authorization: `Bearer ${token}`,
+              },
+              cache: "no-store",
+            })
         ]);
 
         const curriculumData = await curriculumResponse.json();
         const progressData = await progressResponse.json();
         const faqData = await faqResponse.json();
+        const announcementData = await announcementResponse.json();
 
         if (!curriculumResponse.ok) {
           throw new Error(
@@ -115,6 +130,13 @@ function CoursePlayer() {
         setCourse(curriculumData.data.course);
         setSections(courseSections);
         setFaqs(faqData.success ? faqData.data : []);
+        if (announcementResponse.ok) {
+          setAnnouncements(announcementData.announcements || []);
+        } else {
+          setAnnouncementError(
+            announcementData.message || "Unable to load announcements"
+          );
+        }
         setCompletedLessonIds(
           progressInfo.completedLessonIds || []
         );
@@ -172,6 +194,82 @@ function CoursePlayer() {
       setStreamError(err.message);
     }
   }, [API, token]);
+  useEffect(() => {
+    const fetchQuestions = async () => {
+      if (!activeLesson?._id || !token) {
+        setQuestions([]);
+        return;
+      }
+      setQuestions([]);
+  
+      try {
+        setQuestionError("");
+  
+        const response = await fetch(
+          `${API}/api/questions/lessons/${activeLesson._id}`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+            cache: "no-store",
+          }
+        );
+  
+        const data = await response.json();
+  
+        if (!response.ok) {
+          throw new Error(data.message || "Unable to load questions");
+        }
+  
+        setQuestions(data.questions || []);
+      } catch (err) {
+        setQuestionError(err.message);
+        setQuestions([]);
+      }
+    };
+  
+    fetchQuestions();
+  }, [activeLesson?._id, token, API]);
+
+  const handleAskQuestion = async (e) => {
+    e.preventDefault();
+    if (questionLoading) return;
+   
+  
+    if (!newQuestion.trim() || !activeLesson?._id) return;
+  
+    try {
+      setQuestionLoading(true);
+      setQuestionError("");
+  
+      const response = await fetch(
+        `${API}/api/questions/lessons/${activeLesson._id}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            question: newQuestion,
+          }),
+        }
+      );
+  
+      const data = await response.json();
+  
+      if (!response.ok) {
+        throw new Error(data.message || "Unable to submit question");
+      }
+  
+      setQuestions((prev) => [data.question, ...prev]);
+      setNewQuestion("");
+    } catch (err) {
+      setQuestionError(err.message);
+    } finally {
+      setQuestionLoading(false);
+    }
+  };
 
   useEffect(() => {
     resumeAtRef.current = 0;
@@ -244,6 +342,8 @@ function CoursePlayer() {
     setCurrentTime(0);
     setResumePosition(0);
     setTranscriptSearch("");
+    setNewQuestion("");
+    setQuestionError("");
     lastSavedPositionRef.current = 0;
 
     try {
@@ -707,6 +807,32 @@ const handleVideoTimeUpdate = (e) => {
             )}
 
 <div className="lesson-info-card faq-card">
+            <div className="lesson-info-card">
+              <h3>Course Announcements</h3>
+
+              {announcementError ? (
+                <p style={{ color: "#dc2626" }}>{announcementError}</p>
+              ) : announcements.length === 0 ? (
+                <p style={{ color: "#64748b" }}>No announcements yet.</p>
+              ) : (
+                announcements.map((item) => (
+                  <div
+                    key={item._id}
+                    style={{
+                      borderBottom: "1px solid #e5e7eb",
+                      padding: "12px 0",
+                    }}
+                  >
+                    <h4>{item.title}</h4>
+                    <p>{item.message}</p>
+                    <small style={{ color: "#64748b" }}>
+                      {item.instructor?.name || "Instructor"} ·{" "}
+                      {new Date(item.createdAt).toLocaleString()}
+                    </small>
+                  </div>
+                ))
+              )}
+            </div>
             <h3>Frequently Asked Questions</h3>
 
             {faqs.length === 0 ? (
@@ -748,6 +874,90 @@ const handleVideoTimeUpdate = (e) => {
               ))
             )}
           </div>
+
+            <div className="lesson-info-card">
+              <h3>Lesson Questions & Answers</h3>
+
+              <form onSubmit={handleAskQuestion}>
+                <textarea
+                  value={newQuestion}
+                  onChange={(e) => setNewQuestion(e.target.value)}
+                  placeholder="Ask a question about this lesson..."
+                  maxLength={1000}
+                  required
+                  rows={3}
+                  style={{
+                    width: "100%",
+                    padding: "12px",
+                    marginTop: "12px",
+                    boxSizing: "border-box",
+                    border: "1px solid #cbd5e1",
+                    borderRadius: "8px",
+                    resize: "vertical",
+                  }}
+                />
+
+                <button
+                  type="submit"
+                  disabled={questionLoading || !newQuestion.trim()}
+                  style={{ marginTop: "10px" }}
+                >
+                  {questionLoading ? "Submitting..." : "Ask Question"}
+                </button>
+              </form>
+
+              {questionError && (
+                <p style={{ color: "#dc2626", marginTop: "10px" }}>
+                  {questionError}
+                </p>
+              )}
+
+              <div style={{ marginTop: "20px" }}>
+                {questions.length === 0 ? (
+                  <p style={{ color: "#64748b" }}>
+                    No questions yet. Be the first to ask!
+                  </p>
+                ) : (
+                  questions.map((item) => (
+                    <div
+                      key={item._id}
+                      style={{
+                        padding: "15px 0",
+                        borderBottom: "1px solid #e5e7eb",
+                      }}
+                    >
+                      <strong>
+                        {item.student?.name || "Student"}
+                      </strong>
+
+                      <p style={{ margin: "8px 0" }}>
+                        {item.question}
+                      </p>
+
+                      {item.answer ? (
+                        <div
+                          style={{
+                            background: "#f0fdf4",
+                            borderLeft: "3px solid #16a34a",
+                            padding: "12px",
+                            borderRadius: "6px",
+                            marginTop: "10px",
+                          }}
+                        >
+                          <strong>Instructor Answer</strong>
+                          <p style={{ marginBottom: 0 }}>{item.answer}</p>
+                        </div>
+                      ) : (
+                        <small style={{ color: "#d97706" }}>
+                          Awaiting instructor response
+                        </small>
+                      )}
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+
 
         </div>
 
