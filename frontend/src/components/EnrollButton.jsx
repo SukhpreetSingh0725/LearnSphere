@@ -118,6 +118,7 @@ function EnrollButton({ course }) {
         }
 
         setMessage("Successfully enrolled!");
+        setIsEnrolled(true);
         return;
       }
 
@@ -157,12 +158,12 @@ function EnrollButton({ course }) {
       }
 
       const options = {
-        key: import.meta.env.VITE_RAZORPAY_KEY_ID,
-        amount: orderData.data.amount,
-        currency: orderData.data.currency,
+        key: orderData.keyId,
+        amount: orderData.amount,
+        currency: orderData.currency,
         name: "LearnSphere",
         description: course.title,
-        order_id: orderData.data.id,
+        order_id: orderData.orderId,
 
         handler: async (payment) => {
           try {
@@ -192,6 +193,9 @@ function EnrollButton({ course }) {
             }
 
             setMessage("Payment verified! You are enrolled.");
+            setError("");
+            setIsEnrolled(true);
+            setIsCompleted(false);
           } catch (err) {
             setError(err.message);
           } finally {
@@ -216,6 +220,7 @@ function EnrollButton({ course }) {
 
       paymentObject.on("payment.failed", () => {
         setError("Payment failed. Please try again.");
+        setMessage("");
         setLoading(false);
       });
 
