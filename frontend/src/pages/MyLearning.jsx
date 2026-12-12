@@ -96,6 +96,40 @@ function MyLearning() {
     }
   }, [token]);
 
+
+const downloadCertificate = async (courseId) => {
+  try {
+    const response = await fetch(
+      `${API}/api/certificates/${courseId}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    if (!response.ok) {
+      const data = await response.json();
+      throw new Error(data.message || "Certificate download failed");
+    }
+
+    const blob = await response.blob();
+    const url = window.URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "LearnSphere-Certificate.pdf";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    window.URL.revokeObjectURL(url);
+  } catch (err) {
+    setError(err.message);
+  }
+};
+
+
   if (loading) {
     return <p className="learning-message">Loading your courses...</p>;
   }
@@ -205,13 +239,21 @@ function MyLearning() {
                       : "In Progress"}
                   </span>
 
-                  <button
-                    onClick={() => {
-                      window.location.href = `/learn/${item.course?._id}`;
-                    }}
-                  >
-                    {percentage === 100 ? "Review Course" : "Continue Learning"}
-                  </button>
+                  {percentage === 100 && progress.totalLessons > 0 ? (
+                    <button
+                      onClick={() => downloadCertificate(item.course?._id)}
+                    >
+                      Download Certificate
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => {
+                        window.location.href = `/learn/${item.course?._id}`;
+                      }}
+                    >
+                      Continue Learning
+                    </button>
+                  )}
                 </div>
               </div>
             );
