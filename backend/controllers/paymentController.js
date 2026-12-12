@@ -165,11 +165,15 @@ exports.verifyPayment = async (req, res) => {
         });
       }
 
-    payment.razorpayPaymentId = razorpay_payment_id;
-    payment.razorpaySignature = razorpay_signature;
-    payment.status = "paid";
-
-    await payment.save();
+      payment.razorpayPaymentId = razorpay_payment_id;
+      payment.razorpaySignature = razorpay_signature;
+      payment.status = "paid";
+      payment.paymentMethod = razorpayPayment.method || null;
+      payment.paidAt = razorpayPayment.created_at
+        ? new Date(razorpayPayment.created_at * 1000)
+        : new Date();
+      
+      await payment.save();
 
     await Enrollment.findOneAndUpdate(
       {

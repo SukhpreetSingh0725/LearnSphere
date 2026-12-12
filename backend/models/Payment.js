@@ -32,6 +32,15 @@ const paymentSchema = new mongoose.Schema(
       type: String,
       default: null,
     },
+    paymentMethod: {
+      type: String,
+      default: null,
+    },
+    
+    paidAt: {
+      type: Date,
+      default: null,
+    },
 
     amount: {
       type: Number,
