@@ -110,6 +110,37 @@ function StudentDashboard() {
     : Math.round((completedLessons / totalLessons) * 100);
 
   const recentCourses = courses.slice(0, 3);
+  const downloadCertificate = async (courseId) => {
+    try {
+      const response = await fetch(
+        `${API}/api/certificates/${courseId}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+  
+      if (!response.ok) {
+        const data = await response.json();
+        throw new Error(data.message || "Certificate download failed");
+      }
+  
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+  
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "LearnSphere-Certificate.pdf";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+  
+      window.URL.revokeObjectURL(url);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
 
   return (
     <div className="student-dashboard">
@@ -224,13 +255,22 @@ function StudentDashboard() {
                               />
                             </div>
 
-                            <button
-                              onClick={() => {
-                                window.location.href = `/learn/${item.course?._id}`;
-                              }}
-                            >
-                              Continue Learning
-                            </button>
+                            {item.progress?.percentage === 100 &&
+                              item.progress?.totalLessons > 0 ? (
+                                <button
+                                  onClick={() => downloadCertificate(item.course?._id)}
+                                >
+                                  Download Certificate
+                                </button>
+                              ) : (
+                                <button
+                                  onClick={() => {
+                                    window.location.href = `/learn/${item.course?._id}`;
+                                  }}
+                                >
+                                  Continue Learning
+                                </button>
+                              )}
                           </div>
                         </div>
                       ))}
