@@ -97,8 +97,34 @@ const paymentSchema = new mongoose.Schema(
 
     status: {
       type: String,
-      enum: ["pending", "paid", "failed"],
+      enum: ["pending", "paid", "failed", "refunded"],
       default: "pending",
+    },
+    
+    refundStatus: {
+      type: String,
+      enum: ["not_requested", "pending", "processed", "failed"],
+      default: "not_requested",
+    },
+    
+    razorpayRefundId: {
+      type: String,
+      default: null,
+    },
+    
+    refundAmount: {
+      type: Number,
+      default: 0,
+    },
+    
+    refundReason: {
+      type: String,
+      default: null,
+    },
+    
+    refundedAt: {
+      type: Date,
+      default: null,
     },
   },
   { timestamps: true }

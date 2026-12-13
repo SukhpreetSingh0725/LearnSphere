@@ -90,7 +90,10 @@ exports.handleRazorpayWebhook = async (req, res) => {
         throw new Error("Payment order not found");
       }
 
-      if (event.event === "payment.captured") {
+      if (
+        event.event === "payment.captured" &&
+        payment.status !== "refunded"
+      ) {
         if (
           paymentEntity.amount !== payment.amount ||
           paymentEntity.currency !== payment.currency
@@ -126,7 +129,11 @@ exports.handleRazorpayWebhook = async (req, res) => {
         );
       }
 
-      if (event.event === "payment.failed" && payment.status !== "paid") {
+      if (
+        event.event === "payment.failed" &&
+        payment.status !== "paid" &&
+        payment.status !== "refunded"
+      ) {
         payment.status = "failed";
         payment.razorpayPaymentId = paymentEntity.id;
         payment.failureReason =
@@ -137,6 +144,65 @@ exports.handleRazorpayWebhook = async (req, res) => {
         await payment.save();
       }
     }
+
+
+    // Handle refund events
+    if (
+      ["refund.processed", "refund.failed"].includes(event.event)
+    ) {
+      const refundEntity = event.payload?.refund?.entity;
+
+      if (!refundEntity) {
+        throw new Error("Refund details missing from webhook");
+      }
+
+      const payment = await Payment.findOne({
+        razorpayPaymentId: refundEntity.payment_id,
+      });
+
+      if (!payment) {
+        throw new Error("Original payment not found for refund");
+      }
+
+      if (
+        !refundEntity.amount ||
+        refundEntity.amount > payment.amount
+      ) {
+        throw new Error("Invalid refund amount");
+      }
+
+      payment.razorpayRefundId = refundEntity.id;
+      payment.refundAmount = refundEntity.amount;
+
+      if (event.event === "refund.processed") {
+        payment.refundStatus = "processed";
+
+        if (refundEntity.amount === payment.amount) {
+          payment.status = "refunded";
+          payment.refundedAt = new Date();
+
+          await Enrollment.findOneAndUpdate(
+            {
+              student: payment.student,
+              course: payment.course,
+            },
+            {
+              $set: { status: "cancelled" },
+            }
+          );
+        }
+      }
+
+      if (
+        event.event === "refund.failed" &&
+        payment.refundStatus !== "processed"
+      ) {
+        payment.refundStatus = "failed";
+      }
+
+      await payment.save();
+    }
+
 
     await WebhookEvent.updateOne(
       { eventId },

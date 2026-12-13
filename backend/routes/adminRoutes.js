@@ -6,6 +6,7 @@ const {
   getInstructorPayouts,
   markPayoutAsPaid,
 } = require("../controllers/adminPayoutController");
+const { processRefund } = require("../controllers/refundController");
 
 const { protect } = require("../middleware/authMiddleware");
 const { authorizeRoles } = require("../middleware/roleMiddleware");
@@ -30,6 +31,13 @@ router.put(
   protect,
   authorizeRoles("admin"),
   markPayoutAsPaid
+);
+// Process Payment Refund
+router.post(
+  "/payments/:paymentId/refund",
+  protect,
+  authorizeRoles("admin"),
+  processRefund
 );
 
 module.exports = router;
