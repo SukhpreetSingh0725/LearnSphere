@@ -11,6 +11,7 @@ import InstructorQuizzes from "./InstructorQuizzes";
 import InstructorAssignments from "./InstructorAssignments";
 import InstructorQuestions from "./InstructorQuestions";
 import InstructorAnnouncements from "./InstructorAnnouncements";
+import InstructorEarnings from "./InstructorEarnings";
 
 function InstructorDashboard() {
   const { token, user } = useAuth();
@@ -61,6 +62,7 @@ useEffect(() => {
     "Announcements",
     "Students",
     "Analytics",
+    "Earnings",
     "Settings",
     
   ];
@@ -193,6 +195,7 @@ useEffect(() => {
           {activeTab === "Q&A Management" && <InstructorQuestions />}
           {activeTab === "Announcements" && <InstructorAnnouncements />}
           {activeTab === "Analytics" && <InstructorAnalytics />}
+          {activeTab === "Earnings" && <InstructorEarnings />}
           {activeTab === "Settings" && <InstructorSettings />}
 
       </main>

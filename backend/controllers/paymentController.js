@@ -26,6 +26,12 @@ exports.createOrder = async (req, res) => {
         message: "Course not found",
       });
     }
+    
+    if (!course.instructor) {
+      return res.status(400).json({
+        message: "This course has no assigned instructor",
+      });
+    }
 
     if (course.price <= 0) {
       return res.status(400).json({
@@ -55,12 +61,14 @@ exports.createOrder = async (req, res) => {
     await Payment.create({
       student: studentId,
       course: courseId,
+      instructor: course.instructor,
       razorpayOrderId: order.id,
       amount,
+      instructorEarnings: Math.round((amount * 80) / 100),
+      platformCommission: amount - Math.round((amount * 80) / 100),
       currency: "INR",
       status: "pending",
     });
-
     return res.status(201).json({
       message: "Payment order created",
       orderId: order.id,

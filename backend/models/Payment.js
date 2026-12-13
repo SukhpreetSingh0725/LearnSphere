@@ -15,6 +15,38 @@ const paymentSchema = new mongoose.Schema(
       required: true,
     },
 
+    instructor: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+    
+    instructorEarnings: {
+      type: Number,
+      default: 0,
+    },
+    
+    platformCommission: {
+      type: Number,
+      default: 0,
+    },
+    
+    payoutStatus: {
+      type: String,
+      enum: ["pending", "processing", "paid", "failed"],
+      default: "pending",
+    },
+    
+    paidOutAt: {
+      type: Date,
+      default: null,
+    },
+    
+    payoutReference: {
+      type: String,
+      default: null,
+    },
+
     razorpayOrderId: {
       type: String,
       required: true,
