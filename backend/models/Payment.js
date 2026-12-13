@@ -64,6 +64,17 @@ const paymentSchema = new mongoose.Schema(
       type: String,
       default: null,
     },
+
+    webhookEventId: {
+      type: String,
+      default: null,
+    },
+    
+    failureReason: {
+      type: String,
+      default: null,
+    },
+    
     paymentMethod: {
       type: String,
       default: null,

@@ -12,6 +12,7 @@ const courseRoutes = require("./routes/courseRoutes");
 const curriculumRoutes = require("./routes/curriculumRoutes");
 const enrollmentRoutes = require("./routes/enrollmentRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
+const { handleRazorpayWebhook } = require("./controllers/paymentWebhookController");
 const certificateRoutes = require("./routes/certificateRoutes");
 const questionRoutes = require("./routes/questionRoutes");
 const announcementRoutes = require("./routes/announcementRoutes");
@@ -30,6 +31,14 @@ const app = express();
 
 app.use(helmet());
 app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
+
+// Razorpay webhook requires the original raw request body
+app.post(
+    "/api/payments/webhook",
+    express.raw({ type: "application/json" }),
+    handleRazorpayWebhook
+);
+
 app.use(express.json({ limit: "1mb" }));
 if (process.env.NODE_ENV !== "test") app.use(morgan("dev"));
 
