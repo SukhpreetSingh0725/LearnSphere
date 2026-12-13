@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import MyLearning from "./MyLearning";
 import "./StudentDashboard.css";
+import RefundHistory from "./RefundHistory";
+import Achievements from "./Achievements";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
@@ -14,7 +16,12 @@ function StudentDashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const menuItems = ["Overview", "My Learning"];
+  const menuItems = [
+    "Overview",
+    "My Learning",
+    "Refund History",
+    "Achievements",
+  ];
 
   useEffect(() => {
     const fetchDashboardData = async () => {
@@ -283,6 +290,8 @@ function StudentDashboard() {
         )}
 
         {activeTab === "My Learning" && <MyLearning />}
+        {activeTab === "Refund History" && <RefundHistory />}
+        {activeTab === "Achievements" && <Achievements />}
       </main>
     </div>
   );

@@ -5,6 +5,8 @@ import AdminCourses from "./AdminCourses";
 import AdminUsers from "./AdminUsers";
 import AdminAnalytics from "./AdminAnalytics";
 import AdminInstructors from "./AdminInstructors";
+import AdminRefundRequests from "./AdminRefundRequests";
+import AdminPayouts from "./AdminPayouts";
 
 function AdminDashboard() {
   const { user, token, logout } = useAuth();
@@ -51,6 +53,8 @@ function AdminDashboard() {
     "User Management",
     "Instructor Management",
     "Analytics",
+    "Refund Requests",
+    "Instructor Payouts",
   ];
 
   return (
@@ -176,6 +180,16 @@ function AdminDashboard() {
               {activeTab === "Analytics" && (
                 <section className="admin-content">
                   <AdminAnalytics />
+                </section>
+              )}
+              {activeTab === "Refund Requests" && (
+                <section className="admin-content">
+                  <AdminRefundRequests />
+                </section>
+              )}
+              {activeTab === "Instructor Payouts" && (
+                <section className="admin-content">
+                  <AdminPayouts />
                 </section>
               )}
 

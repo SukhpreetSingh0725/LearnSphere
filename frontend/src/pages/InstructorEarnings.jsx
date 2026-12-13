@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 
@@ -59,6 +60,11 @@ function InstructorEarnings() {
         </div>
 
         <div className="instructor-stat-card">
+          <span>Eligible Payout</span>
+          <h2>{formatAmount(earnings.eligiblePayout)}</h2>
+        </div>
+
+        <div className="instructor-stat-card">
           <span>Paid Out</span>
           <h2>{formatAmount(earnings.paidOut)}</h2>
         </div>
@@ -74,7 +80,8 @@ function InstructorEarnings() {
               <th>Amount</th>
               <th>Your Earnings</th>
               <th>Platform Commission</th>
-              <th>Status</th>
+              <th>Payout Status</th>
+              <th>Eligibility</th>
               <th>Payment Date</th>
             </tr>
           </thead>
@@ -82,7 +89,7 @@ function InstructorEarnings() {
           <tbody>
             {earnings.payments.length === 0 ? (
               <tr>
-                <td colSpan="6">No earnings yet.</td>
+                <td colSpan="7">No earnings yet.</td>
               </tr>
             ) : (
               earnings.payments.map((payment) => (
@@ -92,6 +99,7 @@ function InstructorEarnings() {
                   <td>{formatAmount(payment.instructorEarnings)}</td>
                   <td>{formatAmount(payment.platformCommission)}</td>
                   <td>{payment.payoutStatus}</td>
+                  <td>{payment.eligibilityStatus || "Not Started"}</td>
                   <td>
                     {payment.paidAt
                       ? new Date(payment.paidAt).toLocaleDateString()

@@ -1,14 +1,19 @@
+
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import "./MyLearning.css";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
 function MyLearning() {
   const { token } = useAuth();
 
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [refundRequests, setRefundRequests] = useState([]);
+  const [refundReason, setRefundReason] = useState({});
+  const [refundLoading, setRefundLoading] = useState({});
 
   useEffect(() => {
     const fetchCourses = async () => {
@@ -83,7 +88,6 @@ function MyLearning() {
         );
 
         setCourses(coursesWithProgress);
-
       } catch (err) {
         setError(err.message);
       } finally {
@@ -96,39 +100,114 @@ function MyLearning() {
     }
   }, [token]);
 
+  useEffect(() => {
+    const fetchRefundRequests = async () => {
+      try {
+        const response = await fetch(
+          `${API}/api/payments/refund-requests`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
 
-const downloadCertificate = async (courseId) => {
-  try {
-    const response = await fetch(
-      `${API}/api/certificates/${courseId}`,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        const data = await response.json();
+
+        if (response.ok) {
+          setRefundRequests(data.data || []);
+        }
+      } catch (err) {
+        console.error("Unable to load refund requests:", err);
       }
-    );
+    };
 
-    if (!response.ok) {
-      const data = await response.json();
-      throw new Error(data.message || "Certificate download failed");
+    if (token) {
+      fetchRefundRequests();
+    }
+  }, [token]);
+
+  const downloadCertificate = async (courseId) => {
+    try {
+      const response = await fetch(
+        `${API}/api/certificates/${courseId}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      if (!response.ok) {
+        const data = await response.json();
+        throw new Error(data.message || "Certificate download failed");
+      }
+
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "LearnSphere-Certificate.pdf";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      window.URL.revokeObjectURL(url);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  const submitRefundRequest = async (paymentId) => {
+    const reason = refundReason[paymentId]?.trim();
+
+    if (!reason) {
+      window.alert("Please enter a refund reason.");
+      return;
     }
 
-    const blob = await response.blob();
-    const url = window.URL.createObjectURL(blob);
+    setRefundLoading((prev) => ({
+      ...prev,
+      [paymentId]: true,
+    }));
 
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "LearnSphere-Certificate.pdf";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+    try {
+      const response = await fetch(
+        `${API}/api/payments/${paymentId}/refund-request`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ reason }),
+        }
+      );
 
-    window.URL.revokeObjectURL(url);
-  } catch (err) {
-    setError(err.message);
-  }
-};
+      const data = await response.json();
 
+      if (!response.ok) {
+        throw new Error(data.message || "Unable to submit refund request");
+      }
+
+      setRefundRequests((prev) => [data.data, ...prev]);
+
+      setRefundReason((prev) => ({
+        ...prev,
+        [paymentId]: "",
+      }));
+
+      window.alert("Refund request submitted successfully.");
+    } catch (err) {
+      window.alert(err.message);
+    } finally {
+      setRefundLoading((prev) => ({
+        ...prev,
+        [paymentId]: false,
+      }));
+    }
+  };
 
   if (loading) {
     return <p className="learning-message">Loading your courses...</p>;
@@ -139,7 +218,8 @@ const downloadCertificate = async (courseId) => {
   }
 
   const completedCourses = courses.filter(
-    (item) => item.progress?.percentage === 100 &&
+    (item) =>
+      item.progress?.percentage === 100 &&
       item.progress?.totalLessons > 0
   ).length;
 
@@ -173,6 +253,40 @@ const downloadCertificate = async (courseId) => {
         </div>
       </div>
 
+      {refundRequests.length > 0 && (
+  <section className="refund-history">
+    <h2>My Refund History</h2>
+    <p>Track all your refund requests.</p>
+
+    <div className="refund-history-list">
+      {refundRequests.map((request) => (
+        <div className="refund-history-card" key={request._id}>
+          <h3>{request.course?.title || "Course"}</h3>
+
+          <p>
+            Amount: ₹
+            {((request.payment?.amount || 0) / 100).toFixed(2)}
+          </p>
+
+          <p>Reason: {request.reason}</p>
+
+          <p>
+            Requested:{" "}
+            {new Date(request.createdAt).toLocaleDateString()}
+          </p>
+
+          <p>
+            Status: <strong>{request.status.toUpperCase()}</strong>
+          </p>
+
+          {request.adminNote && (
+            <p>Admin Note: {request.adminNote}</p>
+          )}
+        </div>
+      ))}
+    </div>
+  </section>
+)}
       {courses.length === 0 ? (
         <div className="learning-empty">
           <h3>No enrolled courses yet</h3>
@@ -183,6 +297,24 @@ const downloadCertificate = async (courseId) => {
           {courses.map((item) => {
             const progress = item.progress || {};
             const percentage = progress.percentage || 0;
+
+            const courseRefundRequest = refundRequests.find(
+              (request) =>
+                request.course?._id === item.course?._id
+            );
+
+            const completedCount = Array.isArray(progress.completedLessons)
+  ? progress.completedLessons.length
+  : Number(progress.completedLessons || 0);
+
+  const canRequestRefund =
+  Boolean(item.paymentId) &&
+  percentage === 0 &&
+  completedCount === 0 &&
+  (
+    !courseRefundRequest ||
+    ["rejected", "failed"].includes(courseRefundRequest.status)
+  );
 
             return (
               <div className="learning-card" key={item._id}>
@@ -198,7 +330,8 @@ const downloadCertificate = async (courseId) => {
                   <h3>{item.course?.title || "Course"}</h3>
 
                   <p>
-                    Instructor: {item.course?.instructor?.name || "Instructor"}
+                    Instructor:{" "}
+                    {item.course?.instructor?.name || "Instructor"}
                   </p>
 
                   <p>
@@ -240,30 +373,75 @@ const downloadCertificate = async (courseId) => {
                   </span>
 
                   {percentage === 100 && progress.totalLessons > 0 ? (
-                      <>
-                        <button
-                          onClick={() => {
-                            window.location.href = `/learn/${item.course?._id}`;
-                          }}
-                        >
-                          Review Course
-                        </button>
-
-                        <button
-                          onClick={() => downloadCertificate(item.course?._id)}
-                        >
-                          Download Certificate
-                        </button>
-                      </>
-                    ) : (
+                    <>
                       <button
                         onClick={() => {
                           window.location.href = `/learn/${item.course?._id}`;
                         }}
                       >
-                        Continue Learning
+                        Review Course
                       </button>
-                    )}
+
+                      <button
+                        onClick={() =>
+                          downloadCertificate(item.course?._id)
+                        }
+                      >
+                        Download Certificate
+                      </button>
+                    </>
+                  ) : (
+                    <button
+                      onClick={() => {
+                        window.location.href = `/learn/${item.course?._id}`;
+                      }}
+                    >
+                      Continue Learning
+                    </button>
+                  )}
+
+{courseRefundRequest &&
+!["rejected", "failed"].includes(courseRefundRequest.status) ? (
+  <div className="refund-status">
+    <p>
+      Refund Request:{" "}
+      <strong>{courseRefundRequest.status.toUpperCase()}</strong>
+    </p>
+
+    {courseRefundRequest.adminNote && (
+      <p>{courseRefundRequest.adminNote}</p>
+    )}
+  </div>
+) : canRequestRefund ? (
+  <div className="refund-section">
+    {courseRefundRequest && (
+      <p className="refund-status">
+        Previous request: {courseRefundRequest.status.toUpperCase()}
+      </p>
+    )}
+
+    <textarea
+      placeholder="Enter reason for refund..."
+      maxLength={250}
+      value={refundReason[item.paymentId] || ""}
+      onChange={(e) =>
+        setRefundReason((prev) => ({
+          ...prev,
+          [item.paymentId]: e.target.value,
+        }))
+      }
+    />
+
+    <button
+      onClick={() => submitRefundRequest(item.paymentId)}
+      disabled={refundLoading[item.paymentId]}
+    >
+      {refundLoading[item.paymentId]
+        ? "Submitting..."
+        : "Request Refund"}
+    </button>
+  </div>
+) : null}
                 </div>
               </div>
             );

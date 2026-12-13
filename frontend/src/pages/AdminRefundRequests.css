@@ -1,0 +1,118 @@
+
+.admin-refunds {
+    width: 100%;
+  }
+  
+  .admin-refunds-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  
+  .admin-refunds-heading h2 {
+    margin: 0 0 6px;
+  }
+  
+  .admin-refunds-heading p {
+    margin: 0;
+    color: #64748b;
+  }
+  
+  .admin-refund-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 22px 0;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+  }
+  
+  .admin-refund-filters input,
+  .admin-refund-filters select {
+    min-width: 200px;
+    padding: 11px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    background: #fff;
+  }
+  
+  .admin-refund-filters input {
+    flex: 1;
+  }
+  
+  .admin-refund-filters input:focus,
+  .admin-refund-filters select:focus {
+    border-color: #2563eb;
+  }
+  
+  .admin-refund-filters span {
+    color: #64748b;
+    font-size: 13px;
+  }
+  
+  .admin-refund-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+  }
+  
+  .admin-refund-card {
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+  }
+  
+  .admin-refund-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  
+  .admin-refund-card-header h3 {
+    margin: 0;
+    font-size: 17px;
+  }
+  
+  .admin-refund-card p {
+    margin: 9px 0;
+    color: #475569;
+    font-size: 14px;
+  }
+  
+  .admin-refund-empty,
+  .admin-refund-error {
+    padding: 20px;
+    border-radius: 8px;
+    color: #475569;
+    background: #f8fafc;
+  }
+  
+  @media (max-width: 600px) {
+    .admin-refunds-heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  
+    .admin-refund-filters {
+      align-items: stretch;
+      flex-direction: column;
+    }
+  
+    .admin-refund-filters input,
+    .admin-refund-filters select {
+      width: 100%;
+      box-sizing: border-box;
+    }
+  }
+  
