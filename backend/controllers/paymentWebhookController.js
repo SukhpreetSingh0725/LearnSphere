@@ -1,8 +1,10 @@
+
 const crypto = require("crypto");
 
 const Payment = require("../models/Payment");
 const Enrollment = require("../models/Enrollment");
 const WebhookEvent = require("../models/WebhookEvent");
+const RefundRequest = require("../models/RefundRequest");
 
 exports.handleRazorpayWebhook = async (req, res) => {
   let eventRecord;
@@ -55,7 +57,6 @@ exports.handleRazorpayWebhook = async (req, res) => {
     }
 
     if (existingEvent) {
-      // Another request may still be processing this event.
       return res.status(500).json({
         message: "Event is currently being processed. Retry later.",
       });
@@ -73,11 +74,13 @@ exports.handleRazorpayWebhook = async (req, res) => {
           message: "Duplicate event is being processed. Retry later.",
         });
       }
+
       throw error;
     }
 
     const paymentEntity = event.payload?.payment?.entity;
 
+    // Handle payment events.
     if (
       ["payment.captured", "payment.failed"].includes(event.event) &&
       paymentEntity
@@ -145,8 +148,7 @@ exports.handleRazorpayWebhook = async (req, res) => {
       }
     }
 
-
-    // Handle refund events
+    // Handle refund events.
     if (
       ["refund.processed", "refund.failed"].includes(event.event)
     ) {
@@ -201,9 +203,41 @@ exports.handleRazorpayWebhook = async (req, res) => {
       }
 
       await payment.save();
+
+      // Update the student's refund request without overwriting admin notes.
+      if (event.event === "refund.processed") {
+        await RefundRequest.findOneAndUpdate(
+          {
+            payment: payment._id,
+            status: "approved",
+          },
+          {
+            $set: {
+              status: "processed",
+            },
+          }
+        );
+      }
+
+      if (
+        event.event === "refund.failed" &&
+        payment.refundStatus === "failed"
+      ) {
+        await RefundRequest.findOneAndUpdate(
+          {
+            payment: payment._id,
+            status: "approved",
+          },
+          {
+            $set: {
+              status: "failed",
+            },
+          }
+        );
+      }
     }
 
-
+    // Mark webhook event as processed.
     await WebhookEvent.updateOne(
       { eventId },
       {

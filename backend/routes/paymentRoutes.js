@@ -4,6 +4,11 @@ const {
   verifyPayment,
 } = require("../controllers/paymentController");
 
+const {
+  createRefundRequest,
+  getMyRefundRequests,
+} = require("../controllers/refundRequestController");
+
 const { protect } = require("../middleware/authMiddleware");
 const { authorizeRoles } = require("../middleware/roleMiddleware");
 
@@ -23,6 +28,22 @@ router.post(
   protect,
   authorizeRoles("student"),
   verifyPayment
+);
+
+// Student: Submit refund request
+router.post(
+  "/:paymentId/refund-request",
+  protect,
+  authorizeRoles("student"),
+  createRefundRequest
+);
+
+// Student: View refund request history
+router.get(
+  "/refund-requests",
+  protect,
+  authorizeRoles("student"),
+  getMyRefundRequests
 );
 
 module.exports = router;

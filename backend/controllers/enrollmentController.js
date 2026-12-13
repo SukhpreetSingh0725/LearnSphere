@@ -1,5 +1,6 @@
 const Enrollment = require("../models/Enrollment");
 const Course = require("../models/Course");
+const Payment = require("../models/Payment");
 
 // Get students enrolled in the instructor's courses
 const getInstructorStudents = async (req, res) => {
@@ -48,10 +49,29 @@ const getMyEnrollments = async (req, res) => {
       })
       .sort({ enrolledAt: -1 });
 
+      const payments = await Payment.find({
+        student: req.user._id,
+        course: { $in: enrollments.map((item) => item.course._id) },
+        status: "paid",
+        refundStatus: "not_requested",
+      }).select("_id course payoutStatus");
+      
+      const paymentMap = new Map(
+        payments.map((payment) => [
+          payment.course.toString(),
+          payment._id,
+        ])
+      );
+      
+      const enrollmentsWithPayment = enrollments.map((item) => ({
+        ...item.toObject(),
+        paymentId: paymentMap.get(item.course._id.toString()) || null,
+      }));
+
     res.status(200).json({
       success: true,
       total: enrollments.length,
-      data: enrollments,
+      data: enrollmentsWithPayment,
     });
   } catch (error) {
     res.status(500).json({
