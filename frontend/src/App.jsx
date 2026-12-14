@@ -50,7 +50,7 @@ function Home() {
     setLoading(true);
     setError("");
 
-    fetch("http://localhost:5000/api/courses")
+    fetch(`${import.meta.env.VITE_API_URL}/api/courses`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to fetch courses");
