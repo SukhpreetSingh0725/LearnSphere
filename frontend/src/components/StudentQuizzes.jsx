@@ -18,7 +18,7 @@ function StudentQuizzes({ courseId }) {
     const fetchQuizzes = async () => {
       try {
         const response = await fetch(
-          `http://localhost:5000/api/quizzes/courses/${courseId}`,
+       `${import.meta.env.VITE_API_URL}/api/quizzes/courses/${courseId}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -78,7 +78,7 @@ function StudentQuizzes({ courseId }) {
       setMessage("");
 
       const response = await fetch(
-        `http://localhost:5000/api/quizzes/${quiz._id}/submit`,
+      `${import.meta.env.VITE_API_URL}/api/quizzes/${quiz._id}/submit`,
         {
           method: "POST",
           headers: {

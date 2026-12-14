@@ -16,7 +16,7 @@ function InstructorAnalytics() {
     const fetchAnalytics = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/instructor/analytics",
+         `${import.meta.env.VITE_API_URL}/api/instructor/analytics`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

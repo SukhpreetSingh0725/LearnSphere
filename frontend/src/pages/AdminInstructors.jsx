@@ -17,7 +17,7 @@ function AdminInstructors() {
       setError("");
   
       const response = await fetch(
-        "http://localhost:5000/api/admin/users/instructors",
+       `${import.meta.env.VITE_API_URL}/api/admin/users/instructors`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

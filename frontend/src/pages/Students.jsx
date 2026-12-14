@@ -21,7 +21,7 @@ function Students() {
         setError("");
   
         const response = await fetch(
-          "http://localhost:5000/api/courses/my-courses",
+        `${import.meta.env.VITE_API_URL}/api/courses/my-courses`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -55,7 +55,7 @@ function Students() {
         setStudentsLoading(true);
   
         const response = await fetch(
-          "http://localhost:5000/api/enrollments/instructor/students",
+        `${import.meta.env.VITE_API_URL}/api/enrollments/instructor/students`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

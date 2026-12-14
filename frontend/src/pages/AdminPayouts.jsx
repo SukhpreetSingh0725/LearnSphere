@@ -3,7 +3,7 @@ import { useAuth } from "../context/AuthContext";
 import "./AdminPayouts.css";
 import Swal from "sweetalert2";
 
-const API = "http://localhost:5000/api/admin";
+const API = `${import.meta.env.VITE_API_URL}/api/admin`;
 
 function AdminPayouts() {
   const { token } = useAuth();

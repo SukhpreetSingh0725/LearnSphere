@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import "./InstructorCourses.css";
 import { useAuth } from "../context/AuthContext";
 import Swal from "sweetalert2";
+const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 function InstructorCourses({ onCreateCourse }) {
   const [courses, setCourses] = useState([]);
@@ -23,7 +24,7 @@ function InstructorCourses({ onCreateCourse }) {
         setLoading(true);
 
         const response = await fetch(
-          "http://localhost:5000/api/courses/my-courses",
+        `${API}/api/courses/my-courses`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -66,7 +67,7 @@ function InstructorCourses({ onCreateCourse }) {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/courses/${courseId}/submit`,
+       `${API}/api/courses/${courseId}/submit`,
         {
           method: "PATCH",
           headers: {
@@ -118,7 +119,7 @@ function InstructorCourses({ onCreateCourse }) {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/courses/${courseId}`,
+        `${API}/api/courses/${courseId}`,
         {
           method: "DELETE",
           headers: {
@@ -186,7 +187,7 @@ function InstructorCourses({ onCreateCourse }) {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/courses/${editingCourse._id}`,
+      `${API}/api/courses/${editingCourse._id}`,
         {
           method: "PUT",
           headers: {
@@ -248,7 +249,7 @@ function InstructorCourses({ onCreateCourse }) {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/courses/${courseId}/archive`,
+      `${API}/api/courses/${courseId}/archive`,
         {
           method: "PATCH",
           headers: {
@@ -297,7 +298,7 @@ function InstructorCourses({ onCreateCourse }) {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/courses/${courseId}/restore`,
+       `${API}/api/courses/${courseId}/restore`,
         {
           method: "PATCH",
           headers: {

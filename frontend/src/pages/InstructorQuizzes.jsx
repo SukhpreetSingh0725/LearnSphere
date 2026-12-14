@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import "./InstructorQuizzes.css";
 import Swal from "sweetalert2";
+const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 function InstructorQuizzes() {
   const { token } = useAuth();
@@ -64,8 +65,8 @@ function InstructorQuizzes() {
         };
 
         const [courseResponse, quizResponse] = await Promise.all([
-          fetch("http://localhost:5000/api/courses/my-courses", { headers }),
-          fetch("http://localhost:5000/api/quizzes/instructor", { headers }),
+          fetch(`${API}/api/courses/my-courses`, { headers }),
+          fetch(`${API}/api/quizzes/instructor`, { headers }),
         ]);
 
         const courseData = await courseResponse.json();
@@ -120,7 +121,7 @@ function InstructorQuizzes() {
 
       try {
         const response = await fetch(
-          `http://localhost:5000/api/courses/${selectedCourse}/sections`,
+`${API}/api/courses/${selectedCourse}/sections`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -169,7 +170,7 @@ function InstructorQuizzes() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/courses/${courseId}/sections`,
+       `${API}/api/courses/${courseId}/sections`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -253,7 +254,7 @@ function InstructorQuizzes() {
       setSaving(true);
 
       const response = await fetch(
-        `http://localhost:5000/api/quizzes/courses/${selectedCourse}`,
+       `${API}/api/quizzes/courses/${selectedCourse}`,
         {
           method: "POST",
           headers: {
@@ -335,7 +336,7 @@ function InstructorQuizzes() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/quizzes/${quizId}/publish`,
+       `${API}/api/quizzes/${quizId}/publish`,
         {
           method: "PATCH",
           headers: {
@@ -407,7 +408,7 @@ function InstructorQuizzes() {
       setSavingEdit(true);
 
       const response = await fetch(
-        `http://localhost:5000/api/quizzes/${viewingQuiz._id}`,
+       	`${API}/api/quizzes/${viewingQuiz._id}`,
         {
           method: "PATCH",
           headers: {
@@ -484,7 +485,7 @@ function InstructorQuizzes() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/quizzes/${quizId}`,
+      `${API}/api/quizzes/${quizId}`,
         {
           method: "DELETE",
           headers: {
@@ -581,7 +582,7 @@ function InstructorQuizzes() {
       setViewingStudent(null);
 
       const response = await fetch(
-        `http://localhost:5000/api/quizzes/${quiz._id}/attempts`,
+ `${API}/api/quizzes/${quiz._id}/attempts`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

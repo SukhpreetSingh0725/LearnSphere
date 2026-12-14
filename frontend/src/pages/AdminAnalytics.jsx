@@ -27,7 +27,7 @@ function AdminAnalytics() {
       setTransactionsError("");
 
       const response = await fetch(
-        "http://localhost:5000/api/admin/analytics/transactions",
+      `${import.meta.env.VITE_API_URL}/api/admin/analytics/transactions`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -54,7 +54,7 @@ function AdminAnalytics() {
 
     let ignore = false;
 
-    fetch("http://localhost:5000/api/admin/analytics", {
+    fetch(`${import.meta.env.VITE_API_URL}/api/admin/analytics`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -88,7 +88,7 @@ function AdminAnalytics() {
 
     let ignore = false;
 
-    fetch("http://localhost:5000/api/admin/analytics/transactions", {
+    fetch(`${import.meta.env.VITE_API_URL}/api/admin/analytics/transactions`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },

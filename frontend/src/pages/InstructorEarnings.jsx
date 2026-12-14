@@ -13,7 +13,7 @@ function InstructorEarnings() {
     const fetchEarnings = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/instructor/analytics/earnings",
+        `${import.meta.env.VITE_API_URL}/api/instructor/analytics/earnings`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

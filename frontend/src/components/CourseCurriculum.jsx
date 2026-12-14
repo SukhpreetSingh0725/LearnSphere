@@ -15,7 +15,7 @@ function CourseCurriculum({ courseId }) {
         setError("");
 
         const response = await fetch(
-          `http://localhost:5000/api/courses/${courseId}/curriculum`
+         `${import.meta.env.VITE_API_URL}/api/courses/${courseId}/curriculum`
         );
 
         const result = await response.json();

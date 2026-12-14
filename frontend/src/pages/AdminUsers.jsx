@@ -19,7 +19,7 @@ function AdminUsers() {
 
     let ignore = false;
 
-    fetch("http://localhost:5000/api/admin/users", {
+    fetch(`${import.meta.env.VITE_API_URL}/api/admin/users`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -63,7 +63,7 @@ function AdminUsers() {
       setLoading(true);
       setError("");
 
-      const response = await fetch("http://localhost:5000/api/admin/users", {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/admin/users`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -108,7 +108,7 @@ function AdminUsers() {
       setError("");
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/users/${userId}/status`,
+       `${import.meta.env.VITE_API_URL}/api/admin/users/${userId}/status`,
         {
           method: "PATCH",
           headers: {
@@ -168,7 +168,7 @@ function AdminUsers() {
       setError("");
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/users/${userId}/role`,
+       `${import.meta.env.VITE_API_URL}/api/admin/users/${userId}/role`,
         {
           method: "PATCH",
           headers: {

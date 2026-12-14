@@ -3,6 +3,7 @@ import { useAuth } from "../context/AuthContext";
 import Swal from "sweetalert2";
 import { uploadLessonVideo, uploadLessonResource } from "../utils/uploadVideo";
 import "./CurriculumBuilder.css";
+const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 function CurriculumBuilder() {
   const { token } = useAuth();
@@ -104,7 +105,7 @@ function CurriculumBuilder() {
     const fetchCourses = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/courses/my-courses",
+          `${API}/api/courses/my-courses`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -134,7 +135,7 @@ function CurriculumBuilder() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/courses/${courseId}/sections`,
+        `${API}/api/courses/${courseId}/sections`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -160,7 +161,7 @@ function CurriculumBuilder() {
   const fetchFAQs = async (courseId) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/courses/${courseId}/manage-faqs`,
+        `${API}/api/courses/${courseId}/manage-faqs`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -195,7 +196,7 @@ function CurriculumBuilder() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/courses/${selectedCourse}/sections`,
+        `${API}/api/courses/${selectedCourse}/sections`,
         {
           method: "POST",
           headers: {
@@ -238,7 +239,7 @@ function CurriculumBuilder() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/sections/${sectionId}/lessons`,
+        `${API}/api/sections/${sectionId}/lessons`,
         {
           method: "POST",
           headers: {
@@ -326,7 +327,7 @@ function CurriculumBuilder() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/lessons/${lessonId}`,
+        `${API}/api/lessons/${lessonId}`,
         {
           method: "PUT",
           headers: {
@@ -377,7 +378,7 @@ function CurriculumBuilder() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/lessons/${lessonId}`,
+        `${API}/api/lessons/${lessonId}`,
         {
           method: "DELETE",
           headers: {
@@ -409,7 +410,7 @@ function CurriculumBuilder() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/sections/${sectionId}`,
+        `${API}/api/sections/${sectionId}`,
         {
           method: "PUT",
           headers: {
@@ -455,7 +456,7 @@ function CurriculumBuilder() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/sections/${sectionId}`,
+        `${API}/api/sections/${sectionId}`,
         {
           method: "DELETE",
           headers: {
@@ -512,7 +513,7 @@ function CurriculumBuilder() {
       setError("");
 
       const response = await fetch(
-        `http://localhost:5000/api/courses/${selectedCourse}/faqs`,
+        `${API}/api/courses/${selectedCourse}/faqs`,
         {
           method: "POST",
           headers: {
@@ -560,7 +561,7 @@ function CurriculumBuilder() {
       setSavingFAQ(true);
       setError("");
 
-      const response = await fetch(`http://localhost:5000/api/faqs/${faqId}`, {
+      const response = await fetch(`${API}/api/faqs/${faqId}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -607,7 +608,7 @@ function CurriculumBuilder() {
     try {
       setError("");
 
-      const response = await fetch(`http://localhost:5000/api/faqs/${faqId}`, {
+      const response = await fetch(`${API}/api/faqs/${faqId}`, {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${token}`,

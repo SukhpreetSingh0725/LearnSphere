@@ -20,7 +20,7 @@ function AdminCourses() {
       setError("");
 
       const response = await fetch(
-        "http://localhost:5000/api/courses/admin/all",
+      `${import.meta.env.VITE_API_URL}/api/courses/admin/all`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -62,7 +62,7 @@ function AdminCourses() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/courses/admin/${courseId}/approve`,
+       `${import.meta.env.VITE_API_URL}/api/courses/admin/${courseId}/approve`,
         {
           method: "PATCH",
           headers: {
@@ -121,7 +121,7 @@ function AdminCourses() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/courses/admin/${courseId}/reject`,
+       `${import.meta.env.VITE_API_URL}/api/courses/admin/${courseId}/reject`,
         {
           method: "PATCH",
           headers: {
