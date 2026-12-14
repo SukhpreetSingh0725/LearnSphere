@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import "./AdminCourses.css";
+import Swal from "sweetalert2";
 
 function AdminCourses() {
   const { token } = useAuth();
@@ -8,11 +9,10 @@ function AdminCourses() {
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
-const [levelFilter, setLevelFilter] = useState("all");
-const [priceFilter, setPriceFilter] = useState("all");
+  const [levelFilter, setLevelFilter] = useState("all");
+  const [priceFilter, setPriceFilter] = useState("all");
 
   const fetchCourses = async () => {
     try {
@@ -25,7 +25,7 @@ const [priceFilter, setPriceFilter] = useState("all");
           headers: {
             Authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       const data = await response.json();
@@ -47,10 +47,20 @@ const [priceFilter, setPriceFilter] = useState("all");
   }, [token]);
 
   const approveCourse = async (courseId) => {
-    try {
-      setMessage("");
-      setError("");
+    const result = await Swal.fire({
+      title: "Approve Course?",
+      text: "This course will be published and made available to students.",
+      icon: "question",
+      showCancelButton: true,
+      confirmButtonText: "Yes, Approve",
+      cancelButtonText: "Cancel",
+      confirmButtonColor: "#16a34a",
+      cancelButtonColor: "#64748b",
+    });
 
+    if (!result.isConfirmed) return;
+
+    try {
       const response = await fetch(
         `http://localhost:5000/api/courses/admin/${courseId}/approve`,
         {
@@ -58,7 +68,7 @@ const [priceFilter, setPriceFilter] = useState("all");
           headers: {
             Authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       const data = await response.json();
@@ -67,24 +77,49 @@ const [priceFilter, setPriceFilter] = useState("all");
         throw new Error(data.message || "Unable to approve course");
       }
 
-      setMessage("Course approved successfully!");
+      await Swal.fire({
+        title: "Approved!",
+        text: "Course approved successfully.",
+        icon: "success",
+        confirmButtonColor: "#2563eb",
+      });
+
       await fetchCourses();
     } catch (error) {
-      setError(error.message);
+      Swal.fire({
+        title: "Error!",
+        text: error.message,
+        icon: "error",
+        confirmButtonColor: "#dc2626",
+      });
     }
   };
-
   const rejectCourse = async (courseId) => {
-    const rejectionReason = window.prompt(
-      "Enter the reason for rejecting this course:"
-    );
+    const result = await Swal.fire({
+      title: "Reject Course?",
+      text: "Please provide a reason for rejecting this course.",
+      input: "textarea",
+      inputPlaceholder: "Enter rejection reason...",
+      inputAttributes: {
+        "aria-label": "Rejection reason",
+      },
+      showCancelButton: true,
+      confirmButtonText: "Reject Course",
+      cancelButtonText: "Cancel",
+      confirmButtonColor: "#dc2626",
+      cancelButtonColor: "#64748b",
+      inputValidator: (value) => {
+        if (!value || !value.trim()) {
+          return "Please enter a rejection reason!";
+        }
+      },
+    });
 
-    if (!rejectionReason || !rejectionReason.trim()) return;
+    if (!result.isConfirmed) return;
+
+    const rejectionReason = result.value.trim();
 
     try {
-      setMessage("");
-      setError("");
-
       const response = await fetch(
         `http://localhost:5000/api/courses/admin/${courseId}/reject`,
         {
@@ -94,7 +129,7 @@ const [priceFilter, setPriceFilter] = useState("all");
             Authorization: `Bearer ${token}`,
           },
           body: JSON.stringify({ rejectionReason }),
-        }
+        },
       );
 
       const data = await response.json();
@@ -103,38 +138,48 @@ const [priceFilter, setPriceFilter] = useState("all");
         throw new Error(data.message || "Unable to reject course");
       }
 
-      setMessage("Course rejected successfully!");
+      await Swal.fire({
+        title: "Rejected!",
+        text: "Course rejected successfully.",
+        icon: "success",
+        confirmButtonColor: "#2563eb",
+      });
+
       await fetchCourses();
     } catch (error) {
-      setError(error.message);
+      Swal.fire({
+        title: "Error!",
+        text: error.message,
+        icon: "error",
+        confirmButtonColor: "#dc2626",
+      });
     }
   };
 
   const filteredCourses = courses.filter((course) => {
     const searchText = search.toLowerCase();
-  
+
     const matchesSearch =
       course.title?.toLowerCase().includes(searchText) ||
       course.instructor?.name?.toLowerCase().includes(searchText) ||
       course.instructor?.email?.toLowerCase().includes(searchText);
-  
+
     const matchesStatus =
       statusFilter === "all" || course.status === statusFilter;
-  
+
     const matchesLevel =
-      levelFilter === "all" ||
-      course.level?.toLowerCase() === levelFilter;
-  
+      levelFilter === "all" || course.level?.toLowerCase() === levelFilter;
+
     const matchesPrice =
       priceFilter === "all" ||
       (priceFilter === "free" && Number(course.price) === 0) ||
       (priceFilter === "paid" && Number(course.price) > 0);
-  
+
     return matchesSearch && matchesStatus && matchesLevel && matchesPrice;
   });
 
   const pendingCount = courses.filter(
-    (course) => course.status === "pending"
+    (course) => course.status === "pending",
   ).length;
 
   if (loading) {
@@ -154,16 +199,8 @@ const [priceFilter, setPriceFilter] = useState("all");
         </span>
       </div>
 
-      {message && (
-        <div className="admin-message admin-message-success">
-          {message}
-        </div>
-      )}
-
       {error && (
-        <div className="admin-message admin-message-error">
-          {error}
-        </div>
+        <div className="admin-message admin-message-error">{error}</div>
       )}
 
       <div className="admin-course-filters">
@@ -186,23 +223,23 @@ const [priceFilter, setPriceFilter] = useState("all");
         </select>
 
         <select
-  value={levelFilter}
-  onChange={(e) => setLevelFilter(e.target.value)}
->
-  <option value="all">All Levels</option>
-  <option value="beginner">Beginner</option>
-  <option value="intermediate">Intermediate</option>
-  <option value="advanced">Advanced</option>
-</select>
+          value={levelFilter}
+          onChange={(e) => setLevelFilter(e.target.value)}
+        >
+          <option value="all">All Levels</option>
+          <option value="beginner">Beginner</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="advanced">Advanced</option>
+        </select>
 
-<select
-  value={priceFilter}
-  onChange={(e) => setPriceFilter(e.target.value)}
->
-  <option value="all">All Prices</option>
-  <option value="free">Free</option>
-  <option value="paid">Paid</option>
-</select>
+        <select
+          value={priceFilter}
+          onChange={(e) => setPriceFilter(e.target.value)}
+        >
+          <option value="all">All Prices</option>
+          <option value="free">Free</option>
+          <option value="paid">Paid</option>
+        </select>
       </div>
 
       {filteredCourses.length === 0 ? (
@@ -215,20 +252,14 @@ const [priceFilter, setPriceFilter] = useState("all");
           {filteredCourses.map((course) => (
             <div className="admin-course-card" key={course._id}>
               <div className="admin-course-top">
-                <span className="admin-course-category">
-                  {course.category}
-                </span>
+                <span className="admin-course-category">{course.category}</span>
 
-                <span className="admin-course-status">
-                  {course.status}
-                </span>
+                <span className="admin-course-status">{course.status}</span>
               </div>
 
               <h3>{course.title}</h3>
 
-              <p className="admin-course-description">
-                {course.description}
-              </p>
+              <p className="admin-course-description">{course.description}</p>
 
               <div className="admin-course-info">
                 <div>

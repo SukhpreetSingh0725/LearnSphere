@@ -32,15 +32,16 @@
   }
   
   .payout-refresh-btn {
-    background: #e2e8f0;
-    color: #1e293b;
+    background: #adc8eb;
+    color: #000000;
+    border: 1px solid #023981;
   }
   
   .payout-table-wrapper {
     width: 100%;
     overflow-x: auto;
     background: #fff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #023981;
     border-radius: 10px;
   }
   
@@ -54,25 +55,25 @@
   .payout-table th,
   .payout-table td {
     padding: 14px 16px;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid #042c5f;
     white-space: nowrap;
-    font-size: 13px;
+    font-size: 14px;
   }
   
   .payout-table th {
     background: #f8fafc;
-    color: #475569;
+    color: #000000;
     font-weight: 600;
   }
   
   .payout-table td {
-    color: #334155;
+    color: #000000;
   }
   
   .payout-table td small {
     display: block;
     margin-top: 5px;
-    color: #64748b;
+    color: #0a0b0b;
   }
   
   .eligible-amount {

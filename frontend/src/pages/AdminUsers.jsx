@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import "./AdminUsers.css";
+import Swal from "sweetalert2";
 
 function AdminUsers() {
   const { token } = useAuth();
@@ -15,9 +16,9 @@ function AdminUsers() {
 
   useEffect(() => {
     if (!token) return;
-  
+
     let ignore = false;
-  
+
     fetch("http://localhost:5000/api/admin/users", {
       headers: {
         Authorization: `Bearer ${token}`,
@@ -25,20 +26,19 @@ function AdminUsers() {
     })
       .then(async (response) => {
         const data = await response.json();
-  
+
         if (!response.ok || !data.success) {
           throw new Error(data.message || "Failed to fetch users");
         }
-  
+
         return data;
       })
       .then((data) => {
         if (!ignore) {
           setUsers(
             data.data.filter(
-              (user) =>
-                user.role === "student" || user.role === "instructor"
-            )
+              (user) => user.role === "student" || user.role === "instructor",
+            ),
           );
         }
       })
@@ -52,7 +52,7 @@ function AdminUsers() {
           setLoading(false);
         }
       });
-  
+
     return () => {
       ignore = true;
     };
@@ -62,26 +62,23 @@ function AdminUsers() {
     try {
       setLoading(true);
       setError("");
-  
-      const response = await fetch(
-        "http://localhost:5000/api/admin/users",
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
-  
+
+      const response = await fetch("http://localhost:5000/api/admin/users", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
       const data = await response.json();
-  
+
       if (!response.ok || !data.success) {
         throw new Error(data.message || "Failed to fetch users");
       }
-  
+
       setUsers(
         data.data.filter(
-          (user) => user.role === "student" || user.role === "instructor"
-        )
+          (user) => user.role === "student" || user.role === "instructor",
+        ),
       );
     } catch (error) {
       setError(error.message);
@@ -93,11 +90,19 @@ function AdminUsers() {
   const handleStatusChange = async (userId, currentStatus) => {
     const action = currentStatus ? "deactivate" : "activate";
 
-const confirmed = window.confirm(
-  `Are you sure you want to ${action} this user account?`
-);
+    const result = await Swal.fire({
+      title: ` ${action === "deactivate" ? "Deactivate" : "Activate"} Account?`,
+      text: `Are you sure you want to ${action} this user account?`,
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: `Yes, ${action}`,
+      cancelButtonText: "Cancel",
+      confirmButtonColor: currentStatus ? "#dc2626" : "#16a34a",
+      cancelButtonColor: "#64748b",
+    });
 
-if (!confirmed) return;
+    if (!result.isConfirmed) return;
+
     try {
       setUpdatingId(userId);
       setError("");
@@ -113,7 +118,7 @@ if (!confirmed) return;
           body: JSON.stringify({
             isActive: !currentStatus,
           }),
-        }
+        },
       );
 
       const data = await response.json();
@@ -124,28 +129,44 @@ if (!confirmed) return;
 
       setUsers((previousUsers) =>
         previousUsers.map((user) =>
-          user._id === userId
-            ? { ...user, isActive: !currentStatus }
-            : user
-        )
+          user._id === userId ? { ...user, isActive: !currentStatus } : user,
+        ),
       );
+
+      await Swal.fire({
+        title: "Success!",
+        text: `Account ${action}d successfully.`,
+        icon: "success",
+        confirmButtonColor: "#2563eb",
+      });
     } catch (error) {
-      setError(error.message);
+      Swal.fire({
+        title: "Error!",
+        text: error.message,
+        icon: "error",
+      });
     } finally {
       setUpdatingId("");
     }
   };
   const handleRoleChange = async (userId, newRole) => {
-    const confirmed = window.confirm(
-      `Are you sure you want to change this user's role to ${newRole}?`
-    );
-  
-    if (!confirmed) return;
-  
+    const result = await Swal.fire({
+      title: "Change User Role?",
+      text: `Are you sure you want to change this user's role to ${newRole}?`,
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Yes, change role",
+      cancelButtonText: "Cancel",
+      confirmButtonColor: "#2563eb",
+      cancelButtonColor: "#64748b",
+    });
+
+    if (!result.isConfirmed) return;
+
     try {
       setUpdatingId(userId);
       setError("");
-  
+
       const response = await fetch(
         `http://localhost:5000/api/admin/users/${userId}/role`,
         {
@@ -155,36 +176,43 @@ if (!confirmed) return;
             Authorization: `Bearer ${token}`,
           },
           body: JSON.stringify({ role: newRole }),
-        }
+        },
       );
-  
+
       const data = await response.json();
-  
+
       if (!response.ok || !data.success) {
         throw new Error(data.message || "Unable to update user role");
       }
-  
+
       setUsers((previousUsers) =>
         previousUsers.map((user) =>
-          user._id === userId
-            ? { ...user, role: newRole }
-            : user
-        )
+          user._id === userId ? { ...user, role: newRole } : user,
+        ),
       );
+
+      await Swal.fire({
+        title: "Role Updated!",
+        text: `User role changed to ${newRole} successfully.`,
+        icon: "success",
+        confirmButtonColor: "#2563eb",
+      });
     } catch (error) {
-      setError(error.message);
+      Swal.fire({
+        title: "Error!",
+        text: error.message,
+        icon: "error",
+      });
     } finally {
       setUpdatingId("");
     }
   };
-
   const filteredUsers = users.filter((user) => {
     const matchesSearch =
       user.name.toLowerCase().includes(search.toLowerCase()) ||
       user.email.toLowerCase().includes(search.toLowerCase());
 
-    const matchesRole =
-      roleFilter === "all" || user.role === roleFilter;
+    const matchesRole = roleFilter === "all" || user.role === roleFilter;
 
     const matchesStatus =
       statusFilter === "all" ||
@@ -274,9 +302,7 @@ if (!confirmed) return;
                       <option value="instructor">Instructor</option>
                     </select>
                   </td>
-                  <td>
-                    {new Date(user.createdAt).toLocaleDateString()}
-                  </td>
+                  <td>{new Date(user.createdAt).toLocaleDateString()}</td>
                   <td>
                     <span
                       className={

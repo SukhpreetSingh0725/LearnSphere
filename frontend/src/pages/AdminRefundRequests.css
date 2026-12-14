@@ -28,7 +28,7 @@
     margin: 22px 0;
     padding: 16px;
     background: #fff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #032f67;
     border-radius: 10px;
   }
   
@@ -36,7 +36,7 @@
   .admin-refund-filters select {
     min-width: 200px;
     padding: 11px 13px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #012d64;
     border-radius: 7px;
     outline: none;
     font-size: 14px;
@@ -66,7 +66,7 @@
   .admin-refund-card {
     padding: 20px;
     background: #fff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #032e66;
     border-radius: 10px;
     overflow-wrap: anywhere;
   }

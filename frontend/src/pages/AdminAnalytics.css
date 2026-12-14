@@ -8,7 +8,7 @@
   justify-content: space-between;
   align-items: center;
   background: #cbd9ec;
-  border-left: 6px solid #172554;
+  border-left: 6px solid #042388;
   border-radius: 8px;
   padding: 20px 26px;
   margin-bottom: 30px;
@@ -29,7 +29,7 @@
 
 .analytics-section {
   background: #ffffff;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #04336c;
   border-radius: 14px;
   padding: 24px;
   margin-bottom: 28px;
@@ -39,7 +39,7 @@
 .analytics-section > h3 {
   margin: 0 0 22px;
   padding-bottom: 14px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #0148a4;
   color: #0f172a;
   font-size: 20px;
   font-weight: 700;
@@ -103,7 +103,7 @@
 .admin-analytics.analytics-error {
   padding: 20px;
   background: #fef2f2;
-  border: 1px solid #fecaca;
+  border: 1px solid #c60c0c;
   border-radius: 10px;
   color: #b91c1c;
   font-size: 14px;
@@ -159,7 +159,7 @@
 .transaction-table td {
   padding: 13px 15px;
   text-align: left;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #04379c;
   font-size: 14px;
   vertical-align: middle;
 }
@@ -182,7 +182,7 @@
 .transaction-table small {
   display: inline-block;
   margin-top: 4px;
-  color: #64748b;
+  color: #000000;
   font-size: 12px;
   overflow-wrap: anywhere;
 }
@@ -270,4 +270,75 @@
   .transaction-summary {
     grid-template-columns: 1fr;
   }
+}
+
+
+/* Revenue Table - UI Polish */
+
+.admin-analytics .admin-users-table-wrapper {
+  border: 1px solid #003d92;
+  border-radius: 12px;
+  overflow-x: auto;
+  background: #ffffff;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+}
+
+.transaction-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 850px;
+}
+
+.transaction-table th {
+  background: #1e3a8a;
+  color: #ffffff;
+  font-weight: 650;
+  padding: 15px;
+  border-right: 1px solid #3b5998;
+  border-bottom: 2px solid #172554;
+}
+
+.transaction-table td {
+  color: #1e293b;
+  padding: 14px 15px;
+  border-right: 1px solid #0c1d38;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.transaction-table th:last-child,
+.transaction-table td:last-child {
+  border-right: none;
+}
+
+.transaction-table tbody tr:nth-child(even) {
+  background: #f1f5f9;
+}
+
+.transaction-table tbody tr:hover {
+  background: #dbeafe;
+}
+
+.transaction-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.transaction-table .user-role,
+.transaction-table .user-status {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.transaction-details-row td {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+}
+
+.transaction-details {
+  padding: 5px;
+}
+
+.transaction-details p {
+  line-height: 1.6;
 }

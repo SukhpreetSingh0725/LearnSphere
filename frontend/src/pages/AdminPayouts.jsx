@@ -1,7 +1,7 @@
-
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import "./AdminPayouts.css";
+import Swal from "sweetalert2";
 
 const API = "http://localhost:5000/api/admin";
 
@@ -11,7 +11,6 @@ function AdminPayouts() {
   const [payouts, setPayouts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
   const [references, setReferences] = useState({});
   const [processingId, setProcessingId] = useState("");
 
@@ -46,30 +45,40 @@ function AdminPayouts() {
     const payoutReference = references[instructorId]?.trim();
 
     if (!payoutReference) {
-      setError("Enter a payout reference before marking as paid.");
+      await Swal.fire({
+        title: "Reference Required",
+        text: "Enter a payout reference before marking as paid.",
+        icon: "warning",
+        confirmButtonColor: "#2563eb",
+      });
       return;
     }
 
-    if (!window.confirm("Mark all eligible payouts for this instructor as paid?")) {
-      return;
-    }
+    const result = await Swal.fire({
+      title: "Mark Payout as Paid?",
+      text: "All eligible payouts for this instructor will be marked as paid.",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Yes, Mark as Paid",
+      cancelButtonText: "Cancel",
+      confirmButtonColor: "#16a34a",
+      cancelButtonColor: "#64748b",
+    });
+
+    if (!result.isConfirmed) return;
 
     try {
       setProcessingId(instructorId);
       setError("");
-      setSuccess("");
 
-      const response = await fetch(
-        `${API}/payouts/${instructorId}/mark-paid`,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({ payoutReference }),
-        }
-      );
+      const response = await fetch(`${API}/payouts/${instructorId}/mark-paid`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ payoutReference }),
+      });
 
       const data = await response.json();
 
@@ -77,14 +86,23 @@ function AdminPayouts() {
         throw new Error(data.message || "Unable to update payout");
       }
 
-      setSuccess(
-        `${data.message}. Updated payments: ${data.updatedPayments}`
-      );
-
       setReferences((prev) => ({ ...prev, [instructorId]: "" }));
+
       await fetchPayouts();
+
+      await Swal.fire({
+        title: "Payout Updated!",
+        text: `${data.message}. Updated payments: ${data.updatedPayments}`,
+        icon: "success",
+        confirmButtonColor: "#2563eb",
+      });
     } catch (err) {
-      setError(err.message);
+      await Swal.fire({
+        title: "Error!",
+        text: err.message,
+        icon: "error",
+        confirmButtonColor: "#2563eb",
+      });
     } finally {
       setProcessingId("");
     }
@@ -112,7 +130,6 @@ function AdminPayouts() {
       </div>
 
       {error && <div className="payout-message error">{error}</div>}
-      {success && <div className="payout-message success">{success}</div>}
 
       {payouts.length === 0 ? (
         <p className="payout-empty">No instructor payout records found.</p>
@@ -159,7 +176,10 @@ function AdminPayouts() {
                           [item.instructorId]: e.target.value,
                         }))
                       }
-                      disabled={!item.eligiblePayout || processingId === item.instructorId}
+                      disabled={
+                        !item.eligiblePayout ||
+                        processingId === item.instructorId
+                      }
                     />
                   </td>
 

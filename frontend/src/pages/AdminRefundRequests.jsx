@@ -1,7 +1,7 @@
-
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import "./AdminRefundRequests.css";
+import Swal from "sweetalert2";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
@@ -45,18 +45,36 @@ function AdminRefundRequests() {
   }, [token]);
 
   const handleAction = async (requestId, action) => {
-    const adminNote = window.prompt(
-      action === "approve"
-        ? "Optional note for approval:"
-        : "Enter reason for rejecting this request:"
-    );
+    const isApprove = action === "approve";
 
-    if (adminNote === null) return;
+    const result = await Swal.fire({
+      title: isApprove ? "Approve Refund Request?" : "Reject Refund Request?",
+      text: isApprove
+        ? "Are you sure you want to approve this refund request?"
+        : "Please provide a reason for rejecting this request.",
+      icon: "warning",
+      input: "textarea",
+      inputPlaceholder: isApprove
+        ? "Optional admin note..."
+        : "Enter rejection reason...",
+      inputAttributes: {
+        "aria-label": "Admin note",
+      },
+      inputValidator: (value) => {
+        if (!isApprove && !value?.trim()) {
+          return "Please enter a rejection reason.";
+        }
+      },
+      showCancelButton: true,
+      confirmButtonText: isApprove ? "Yes, Approve" : "Yes, Reject",
+      cancelButtonText: "Cancel",
+      confirmButtonColor: isApprove ? "#16a34a" : "#dc2626",
+      cancelButtonColor: "#64748b",
+    });
 
-    if (action === "reject" && !adminNote.trim()) {
-      window.alert("Please enter a rejection reason.");
-      return;
-    }
+    if (!result.isConfirmed) return;
+
+    const adminNote = result.value || "";
 
     setActionLoading((prev) => ({
       ...prev,
@@ -73,7 +91,7 @@ function AdminRefundRequests() {
             Authorization: `Bearer ${token}`,
           },
           body: JSON.stringify({ adminNote }),
-        }
+        },
       );
 
       const data = await response.json();
@@ -83,9 +101,20 @@ function AdminRefundRequests() {
       }
 
       await fetchRequests();
-      window.alert(data.message || `Request ${action}d successfully.`);
+
+      await Swal.fire({
+        title: "Success!",
+        text: data.message || `Refund request ${action}d successfully.`,
+        icon: "success",
+        confirmButtonColor: "#2563eb",
+      });
     } catch (err) {
-      window.alert(err.message);
+      await Swal.fire({
+        title: "Error!",
+        text: err.message,
+        icon: "error",
+        confirmButtonColor: "#2563eb",
+      });
     } finally {
       setActionLoading((prev) => ({
         ...prev,
@@ -150,9 +179,7 @@ function AdminRefundRequests() {
       </div>
 
       {filteredRequests.length === 0 ? (
-        <p className="admin-refund-empty">
-          No matching refund requests found.
-        </p>
+        <p className="admin-refund-empty">No matching refund requests found.</p>
       ) : (
         <div className="admin-refund-list">
           {filteredRequests.map((request) => (
@@ -165,18 +192,15 @@ function AdminRefundRequests() {
               </div>
 
               <p>
-                <strong>Student:</strong>{" "}
-                {request.student?.name || "Unknown"}
+                <strong>Student:</strong> {request.student?.name || "Unknown"}
               </p>
 
               <p>
-                <strong>Email:</strong>{" "}
-                {request.student?.email || "N/A"}
+                <strong>Email:</strong> {request.student?.email || "N/A"}
               </p>
 
               <p>
-                <strong>Amount:</strong>{" "}
-                {request.payment?.currency || "INR"}{" "}
+                <strong>Amount:</strong> {request.payment?.currency || "INR"}{" "}
                 {request.payment?.amount != null
                   ? (request.payment.amount / 100).toFixed(2)
                   : "N/A"}

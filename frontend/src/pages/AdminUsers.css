@@ -229,22 +229,85 @@
   font-weight: 600;
 }
 
-/* Responsiveness */
+
+/* Responsive User Management */
 
 @media (max-width: 700px) {
+  .admin-users {
+    min-width: 0;
+  }
+
   .admin-users-heading {
-    align-items: flex-start;
+    align-items: stretch;
     flex-direction: column;
+    padding: 17px;
+    gap: 14px;
+  }
+
+  .admin-users-heading h2 {
+    font-size: 20px;
+  }
+
+  .admin-users-heading button {
+    width: 100%;
   }
 
   .admin-user-filters {
     align-items: stretch;
     flex-direction: column;
+    gap: 12px;
+    padding: 14px;
   }
 
   .admin-user-filters input,
   .admin-user-filters select {
     width: 100%;
+    min-width: 0;
+    margin: 0;
+    box-sizing: border-box;
+  }
+
+  .admin-user-role-select {
+    margin-left: 0;
+  }
+
+  .admin-users-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-users-table {
+    min-width: 750px;
+  }
+
+  .admin-users-table th,
+  .admin-users-table td {
+    padding: 12px 10px;
+    white-space: nowrap;
+  }
+
+  .user-action {
+    padding: 8px 10px;
+  }
+
+  .admin-users-count {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .admin-users-heading {
+    padding: 14px;
+  }
+
+  .admin-user-filters {
+    padding: 12px;
+  }
+
+  .admin-users-table {
+    min-width: 750px;
   }
 }
 

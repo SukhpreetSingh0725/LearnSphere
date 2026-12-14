@@ -102,7 +102,7 @@
 
 .admin-header {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
   gap: 20px;
   background: transparent;
@@ -144,6 +144,13 @@
   padding: 16px 24px;
   min-height: 76px;
   box-shadow: 0 2px 6px rgba(37, 99, 235, 0.06);
+}
+.admin-sidebar-toggle {
+  margin-right: 0;
+}
+
+.admin-header-title {
+  flex: 1;
 }
 
 .admin-profile-avatar {
@@ -597,5 +604,157 @@
   .admin-refunds-heading {
     align-items: flex-start;
     flex-direction: column;
+  }
+}
+
+/* Sidebar Toggle Button */
+
+.admin-sidebar-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #1e40af;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.admin-sidebar-toggle:hover {
+  background: #dbeafe;
+}
+
+/* Collapsed Desktop Sidebar */
+
+.admin-sidebar {
+  position: relative;
+  transition: width 0.25s ease, padding 0.25s ease;
+  overflow: hidden;
+}
+
+.admin-sidebar-collapsed {
+  width: 78px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.admin-sidebar-collapsed .admin-logo h2,
+.admin-sidebar-collapsed .admin-logo p {
+  display: none;
+}
+
+.admin-sidebar-collapsed .admin-logo {
+  min-height: 10px;
+  padding: 5px 0 20px;
+}
+
+.admin-sidebar-collapsed .admin-menu-item {
+  font-size: 0;
+  text-align: center;
+  padding: 13px 4px;
+}
+
+.admin-sidebar-collapsed .admin-menu-item::first-letter {
+  font-size: 16px;
+}
+
+.admin-sidebar-collapsed .admin-logout {
+  font-size: 0;
+}
+
+.admin-sidebar-collapsed .admin-logout::after {
+  content: "↪";
+  font-size: 20px;
+}
+
+/* Mobile Sidebar Drawer */
+
+.admin-sidebar-overlay {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .admin-layout {
+    flex-direction: row;
+  }
+
+  .admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 255px;
+    max-width: 85vw;
+    z-index: 1001;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    overflow-y: auto;
+    padding: 28px 18px 20px;
+  }
+
+  .admin-sidebar-mobile-open {
+    transform: translateX(0);
+  }
+
+  .admin-sidebar-collapsed {
+    width: 255px;
+    padding: 28px 18px 20px;
+  }
+
+  .admin-sidebar-collapsed .admin-logo h2,
+  .admin-sidebar-collapsed .admin-logo p {
+    display: block;
+  }
+
+  .admin-sidebar-collapsed .admin-menu-item {
+    font-size: 14px;
+    text-align: left;
+    padding: 13px 15px;
+  }
+
+  .admin-sidebar-collapsed .admin-logout {
+    font-size: 14px;
+  }
+
+  .admin-sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 1000;
+  }
+
+  .admin-menu {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  .admin-menu-item {
+    width: 100%;
+    flex: none;
+    text-align: left;
+  }
+
+  .admin-logout {
+    margin-top: auto;
+  }
+
+  .admin-header {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .admin-header-title {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .admin-profile {
+    width: 100%;
   }
 }
