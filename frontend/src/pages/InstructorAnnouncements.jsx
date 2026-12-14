@@ -1,6 +1,7 @@
-
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
+import Swal from "sweetalert2";
+import "./InstructorAnnouncements.css";
 
 function InstructorAnnouncements() {
   const { token } = useAuth();
@@ -11,8 +12,6 @@ function InstructorAnnouncements() {
   const [title, setTitle] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
 
   useEffect(() => {
     const fetchCourses = async () => {
@@ -24,16 +23,14 @@ function InstructorAnnouncements() {
         });
 
         const data = await response.json();
-        
 
         if (!response.ok) {
           throw new Error(data.message || "Unable to fetch courses");
         }
 
         setCourses(data.data || []);
-        
       } catch (err) {
-        setError(err.message);
+        await Swal.fire("Loading Failed", err.message, "error");
       }
     };
 
@@ -42,28 +39,27 @@ function InstructorAnnouncements() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError("");
-    setSuccess("");
 
     if (!courseId || !title.trim() || !message.trim()) {
-      setError("Please fill in all fields.");
+      await Swal.fire(
+        "Missing Details",
+        "Please fill in all fields.",
+        "warning",
+      );
       return;
     }
 
     try {
       setLoading(true);
 
-      const response = await fetch(
-        `${API}/api/announcements/${courseId}`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({ title, message }),
-        }
-      );
+      const response = await fetch(`${API}/api/announcements/${courseId}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ title, message }),
+      });
 
       const data = await response.json();
 
@@ -73,63 +69,80 @@ function InstructorAnnouncements() {
 
       setTitle("");
       setMessage("");
-      setSuccess("Announcement published successfully!");
+      await Swal.fire(
+        "Published",
+        "Announcement published successfully!",
+        "success",
+      );
     } catch (err) {
-      setError(err.message);
+      await Swal.fire("Publishing Failed", err.message, "error");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div>
-      <h2>Course Announcements</h2>
+    <div className="announcements-page">
+      <div className="announcements-header">
+        <div>
+          <h2>Course Announcements</h2>
+          <p>Share important updates and information with your students.</p>
+        </div>
+      </div>
 
-      {error && <p style={{ color: "red" }}>{error}</p>}
-      {success && <p style={{ color: "green" }}>{success}</p>}
+      <div className="announcement-form-card">
+        <div className="announcement-form-heading">
+          <h3>Create Announcement</h3>
+          <p>Fill in the details below to publish an announcement.</p>
+        </div>
 
-      <form onSubmit={handleSubmit}>
-        <label>Select Course</label>
-        <select
-          value={courseId}
-          onChange={(e) => setCourseId(e.target.value)}
-        >
-          <option value="">Select a course</option>
-          {courses.map((course) => (
-            <option key={course._id} value={course._id}>
-              {course.title}
-            </option>
-          ))}
-        </select>
+        <form onSubmit={handleSubmit} className="announcement-form">
+          <div className="announcement-field">
+            <label>Select Course</label>
+            <select
+              value={courseId}
+              onChange={(e) => setCourseId(e.target.value)}
+            >
+              <option value="">Select a course</option>
+              {courses.map((course) => (
+                <option key={course._id} value={course._id}>
+                  {course.title}
+                </option>
+              ))}
+            </select>
+          </div>
 
-        <br /><br />
+          <div className="announcement-field">
+            <label>Announcement Title</label>
+            <input
+              type="text"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              maxLength={150}
+              placeholder="Enter announcement title"
+            />
+            <span className="announcement-hint">Maximum 150 characters</span>
+          </div>
 
-        <label>Announcement Title</label>
-        <input
-          type="text"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          maxLength={150}
-          placeholder="Enter announcement title"
-        />
+          <div className="announcement-field">
+            <label>Message</label>
+            <textarea
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              maxLength={3000}
+              rows={6}
+              placeholder="Write your announcement..."
+            />
+            <span className="announcement-hint">Maximum 3000 characters</span>
+          </div>
 
-        <br /><br />
-
-        <label>Message</label>
-        <textarea
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          maxLength={3000}
-          rows={5}
-          placeholder="Write your announcement..."
-        />
-
-        <br /><br />
-
-        <button type="submit" disabled={loading}>
-          {loading ? "Publishing..." : "Publish Announcement"}
-        </button>
-      </form>
+          <div className="announcement-form-actions">
+            <button type="submit" disabled={loading}>
+              {loading ? "Publishing..." : "Publish Announcement"}
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 }

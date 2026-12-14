@@ -1,0 +1,234 @@
+/* Main Page */
+.instructor-earnings {
+    min-height: 100%;
+    padding: 30px;
+    background: #f8fafc;
+    color: #1e293b;
+  }
+  
+  /* Header */
+  .earnings-header {
+    max-width: 1100px;
+    margin: 0 auto 28px;
+  }
+  
+  .earnings-header h2 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  
+  .earnings-header p {
+    margin: 0;
+    font-size: 14px;
+    color: #64748b;
+  }
+  
+  /* Summary Cards */
+  .earnings-stats {
+    max-width: 1100px;
+    margin: 0 auto 28px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+  
+  .earnings-stat-card {
+    padding: 23px;
+    background: #ffffff;
+    border: 1px solid #034dac;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    border-top: 4px solid #2563eb;
+  }
+  
+  .earnings-stat-card span {
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+  }
+  
+  .earnings-stat-card h2 {
+    margin: 13px 0 8px;
+    font-size: 25px;
+    color: #0f172a;
+    font-weight: 700;
+  }
+  
+  .earnings-stat-card p {
+    margin: 0;
+    font-size: 12px;
+    color: #94a3b8;
+  }
+  
+  .earnings-stat-card.total {
+    border-top-color: #2563eb;
+  }
+  
+  .earnings-stat-card.pending {
+    border-top-color: #f59e0b;
+  }
+  
+  .earnings-stat-card.eligible {
+    border-top-color: #0d9488;
+  }
+  
+  .earnings-stat-card.paid {
+    border-top-color: #16a34a;
+  }
+  
+  /* Payment History */
+  .earnings-history-card {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #00122a;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  
+  .earnings-history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+  
+  .earnings-history-header h3 {
+    margin: 0 0 7px;
+    font-size: 19px;
+    color: #0f172a;
+  }
+  
+  .earnings-history-header p {
+    margin: 0;
+    font-size: 13px;
+    color: #212d3d;
+  }
+  
+  .earnings-payment-count {
+    padding: 7px 13px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  
+  /* Table */
+  .instructor-earnings-table {
+    width: 100%;
+    overflow-x: auto;
+  }
+  
+  .instructor-earnings-table table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  
+  .instructor-earnings-table th {
+    padding: 14px 15px;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    border: 1px solid #03234e;
+  }
+  
+  .instructor-earnings-table td {
+    padding: 15px;
+    color: #475569;
+    font-size: 13px;
+    border-bottom: 1px solid #031930;
+    white-space: nowrap;
+  }
+  
+  .instructor-earnings-table tbody tr:hover {
+    background: #f8fafc;
+  }
+  
+  .instructor-earnings-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  
+  .earnings-course-name {
+    color: #0f172a !important;
+    font-weight: 600;
+  }
+  
+  .earnings-amount {
+    color: #15803d !important;
+    font-weight: 700;
+  }
+  
+  /* Status */
+  .earnings-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  
+  .earnings-status.paid,
+  .earnings-status.eligible {
+    background: #dcfce7;
+    color: #166534;
+  }
+  
+  .earnings-status.pending,
+  .earnings-status.not-started {
+    background: #fef3c7;
+    color: #92400e;
+  }
+  
+  .earnings-empty {
+    padding: 35px !important;
+    text-align: center;
+    color: #94a3b8 !important;
+  }
+  
+  /* Responsive */
+  @media (max-width: 1000px) {
+    .earnings-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .instructor-earnings {
+      padding: 18px;
+    }
+  
+    .earnings-header h2 {
+      font-size: 22px;
+    }
+  
+    .earnings-history-card {
+      padding: 18px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .instructor-earnings {
+      padding: 14px;
+    }
+  
+    .earnings-stats {
+      grid-template-columns: 1fr;
+    }
+  
+    .earnings-history-header {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }

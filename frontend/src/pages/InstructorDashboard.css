@@ -431,3 +431,180 @@
 .instructor-profile {
   transform: translateY(-10px);
 }
+
+
+/* Instructor Sidebar Toggle */
+.instructor-sidebar-toggle {
+  display: block;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 22px;
+  cursor: pointer;
+  margin-bottom: 18px;
+}
+
+/* Sidebar Transitions */
+.instructor-sidebar {
+  width: 250px;
+  min-height: 100vh;
+  transition: width 0.25s ease, transform 0.25s ease;
+  overflow-x: hidden;
+}
+/* Collapsed Desktop Sidebar */
+.instructor-sidebar.instructor-sidebar-collapsed {
+  width: 80px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.instructor-sidebar.instructor-sidebar-collapsed .instructor-brand {
+  padding-left: 0;
+  padding-right: 0;
+  text-align: center;
+}
+
+.instructor-sidebar.instructor-sidebar-collapsed .instructor-brand h2 {
+  font-size: 13px;
+}
+
+.instructor-sidebar-collapsed .instructor-logout-btn {
+  font-size: 0;
+  width: 100%;
+  padding: 12px 4px;
+  text-align: center;
+}
+
+.instructor-sidebar-collapsed .instructor-logout-btn::after {
+  content: "↪";
+  font-size: 20px;
+  color: #ffffff;
+}
+
+.instructor-sidebar-collapsed .instructor-menu button {
+  font-size: 0;
+  text-align: center;
+  padding: 13px 4px;
+  color: #ffffff !important;
+}
+
+.instructor-sidebar-collapsed .instructor-menu button::first-letter {
+  font-size: 16px;
+  color: #ffffff !important;
+}
+
+/* Expanded Sidebar Menu Text */
+.instructor-sidebar:not(.instructor-sidebar-collapsed) .instructor-menu button {
+  font-size: 14px !important;
+  color: #cbd5e1 !important;
+}
+
+.instructor-sidebar:not(.instructor-sidebar-collapsed) .instructor-menu button:hover,
+.instructor-sidebar:not(.instructor-sidebar-collapsed) .instructor-menu button.active {
+  color: #ffffff !important;
+}
+
+/* Mobile Sidebar Overlay */
+.instructor-sidebar-overlay {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .instructor-dashboard {
+    display: block;
+  }
+
+  .instructor-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1001;
+    width: 260px;
+    min-height: 100vh;
+    padding: 25px 18px;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+  }
+
+  .instructor-sidebar.instructor-sidebar-mobile-open {
+    transform: translateX(0);
+  }
+
+  .instructor-sidebar.instructor-sidebar-collapsed {
+    width: 260px;
+  }
+
+  .instructor-sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.55);
+  }
+
+  .instructor-sidebar-collapsed .instructor-brand p {
+    display: block;
+  }
+
+  .instructor-sidebar-collapsed .instructor-menu button {
+    font-size: 14px;
+    text-align: left;
+    padding: 13px 15px;
+  }
+
+  .instructor-sidebar-footer {
+    display: block;
+  }
+
+  .instructor-main {
+    padding: 20px 15px;
+  }
+
+  .instructor-topbar {
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .instructor-sidebar-toggle {
+    flex-shrink: 0;
+    margin-bottom: 0;
+  }
+}
+
+
+.instructor-logout-btn {
+  width: 100%;
+  margin-top: 15px;
+  padding: 11px 14px;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.instructor-logout-btn:hover {
+  background: #dc2626;
+  border-color: #dc2626;
+}
+
+/* Collapsed Sidebar Logout */
+.instructor-sidebar-collapsed .instructor-logout-btn {
+  font-size: 0;
+  padding: 13px 4px;
+  text-align: center;
+}
+
+.instructor-sidebar-collapsed .instructor-logout-btn::after {
+  content: "↪";
+  font-size: 20px;
+  color: #ffffff;
+}

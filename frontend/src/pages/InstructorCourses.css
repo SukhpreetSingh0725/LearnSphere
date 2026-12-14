@@ -515,3 +515,35 @@
   font-size: 13px;
   font-weight: 600;
 }
+
+.archive-course-btn {
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fdba74;
+  padding: 9px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.archive-course-btn:hover {
+  background: #ffedd5;
+  border-color: #fb923c;
+}
+
+.restore-course-btn {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #86efac;
+  padding: 9px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.restore-course-btn:hover {
+  background: #dcfce7;
+  border-color: #4ade80;
+}

@@ -1,0 +1,176 @@
+/* Page */
+.announcements-page {
+    padding: 30px;
+    min-height: 100%;
+    background: #f8fafc;
+    color: #1e293b;
+  }
+  
+  /* Header */
+  .announcements-header {
+    margin-bottom: 28px;
+  }
+  
+  .announcements-header h2 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  
+  .announcements-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+  }
+  
+  /* Form Card */
+  .announcement-form-card {
+    max-width: 850px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #03316e;
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  
+  .announcement-form-heading {
+    margin-bottom: 25px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #033b85;
+  }
+  
+  .announcement-form-heading h3 {
+    margin: 0 0 7px;
+    font-size: 19px;
+    color: #0f172a;
+  }
+  
+  .announcement-form-heading p {
+    margin: 0;
+    font-size: 13px;
+    color: #030507;
+  }
+  
+  /* Form */
+  .announcement-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  
+  .announcement-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  
+  .announcement-field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #000000;
+  }
+  
+  .announcement-field input,
+  .announcement-field select,
+  .announcement-field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #00377b;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #000000;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+  }
+  
+  .announcement-field input,
+  .announcement-field select {
+    min-height: 44px;
+  }
+  
+  .announcement-field textarea {
+    resize: vertical;
+    min-height: 140px;
+    line-height: 1.6;
+  }
+  
+  .announcement-field input:focus,
+  .announcement-field select:focus,
+  .announcement-field textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  }
+  
+  .announcement-field input::placeholder,
+  .announcement-field textarea::placeholder {
+    color: #68778d;
+  }
+  
+  .announcement-hint {
+    font-size: 12px;
+    color: #101722;
+  }
+  
+  /* Button */
+  .announcement-form-actions {
+    display: flex;
+    justify-content: center;
+    padding-top: 5px;
+  }
+  
+  .announcement-form-actions button {
+    min-height: 44px;
+    padding: 0 24px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  
+  .announcement-form-actions button:hover:not(:disabled) {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+  }
+  
+  .announcement-form-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .announcements-page {
+      padding: 18px;
+    }
+  
+    .announcement-form-card {
+      padding: 20px;
+    }
+  
+    .announcements-header h2 {
+      font-size: 22px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .announcements-page {
+      padding: 14px;
+    }
+  
+    .announcement-form-card {
+      padding: 16px;
+    }
+  
+    .announcement-form-actions button {
+      width: 100%;
+    }
+  }

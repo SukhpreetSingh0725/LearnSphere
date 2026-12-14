@@ -1,8 +1,9 @@
-
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { uploadProfileImage } from "../utils/uploadVideo";
+import Swal from "sweetalert2";
 import "./InstructorSettings.css";
+
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
@@ -20,8 +21,6 @@ const InstructorSettings = () => {
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
     const [uploading, setUploading] = useState(false);
-    const [message, setMessage] = useState("");
-    const [error, setError] = useState("");
 
     useEffect(() => {
         const fetchProfile = async () => {
@@ -45,7 +44,7 @@ const InstructorSettings = () => {
                     profileImage: data.data.profileImage || ""
                 });
             } catch (err) {
-                setError(err.message);
+                Swal.fire("Loading Failed", err.message, "error");
             } finally {
                 setLoading(false);
             }
@@ -70,9 +69,6 @@ const InstructorSettings = () => {
 
         if (!file) return;
 
-        setMessage("");
-        setError("");
-
         const localPreview = URL.createObjectURL(file);
         setPreview(localPreview);
         setUploading(true);
@@ -91,11 +87,15 @@ const InstructorSettings = () => {
             setPreview("");
             URL.revokeObjectURL(localPreview);
             
-            setMessage("Profile picture uploaded. Click Save Changes to apply it.");
+            Swal.fire(
+                "Image Uploaded",
+                "Profile picture uploaded. Click Save Changes to apply it.",
+                "success"
+            );
         } catch (err) {
             setPreview("");
             URL.revokeObjectURL(localPreview);
-            setError(err.message);
+            Swal.fire("Upload Failed", err.message, "error");
         } finally {
             setUploading(false);
             e.target.value = "";
@@ -106,8 +106,6 @@ const InstructorSettings = () => {
         e.preventDefault();
 
         setSaving(true);
-        setMessage("");
-        setError("");
 
         try {
             const response = await fetch(`${API}/api/auth/profile`, {
@@ -136,9 +134,9 @@ const InstructorSettings = () => {
             
             updateUser(data.data);
             
-            setMessage("Profile updated successfully!");
+            Swal.fire("Profile Updated", "Your profile has been updated successfully!", "success");
         } catch (err) {
-            setError(err.message);
+            Swal.fire("Update Failed", err.message, "error");
         } finally {
             setSaving(false);
         }
@@ -149,21 +147,7 @@ const InstructorSettings = () => {
     }
 
     return (
-        <div className="instructor-settings">
-            {message && (
-                <div className="profile-toast profile-toast-success">
-                    <span>✓</span>
-                    {message}
-                </div>
-            )}
-    
-            {error && (
-                <div className="profile-toast profile-toast-error">
-                    <span>!</span>
-                    {error}
-                </div>
-            )}
-    
+        <div className="instructor-settings"> 
             <div className="settings-header">
                 <h2>Account Settings</h2>
                 <p>Manage your instructor profile information.</p>
