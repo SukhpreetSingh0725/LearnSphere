@@ -1,6 +1,4 @@
-
 const crypto = require("crypto");
-
 const Payment = require("../models/Payment");
 const Enrollment = require("../models/Enrollment");
 const WebhookEvent = require("../models/WebhookEvent");

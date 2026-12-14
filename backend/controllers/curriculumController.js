@@ -42,7 +42,12 @@ const createSection = async (req, res) => {
                 message: "You are not authorized to manage this course"
             });
         }
-
+        if (course.status === "archived") {
+            return res.status(400).json({
+                success: false,
+                message: "Archived courses cannot be modified."
+            });
+        }
         const lastSection = await Section.findOne({ course: courseId })
             .sort({ order: -1 });
 
@@ -165,7 +170,12 @@ const updateSection = async (req, res) => {
                 message: "You are not authorized to update this section"
             });
         }
-
+        if (course.status === "archived") {
+            return res.status(400).json({
+                success: false,
+                message: "Archived courses cannot be modified."
+            });
+        }
         section.title = title.trim();
         await section.save();
 
@@ -205,7 +215,12 @@ const deleteSection = async (req, res) => {
                 message: "You are not authorized to delete this section"
             });
         }
-
+        if (course.status === "archived") {
+            return res.status(400).json({
+                success: false,
+                message: "Archived courses cannot be modified."
+            });
+        }
         await Lesson.deleteMany({ section: sectionId });
         await section.deleteOne();
 
@@ -260,6 +275,12 @@ const createLesson = async (req, res) => {
             return res.status(403).json({
                 success: false,
                 message: "You are not authorized to manage this lesson"
+            });
+        }
+        if (course.status === "archived") {
+            return res.status(400).json({
+                success: false,
+                message: "Archived courses cannot be modified."
             });
         }
 
@@ -368,7 +389,12 @@ const updateLesson = async (req, res) => {
                 message: "You are not authorized to update this lesson"
             });
         }
-
+        if (course.status === "archived") {
+            return res.status(400).json({
+                success: false,
+                message: "Archived courses cannot be modified."
+            });
+        }
         if (title !== undefined) lesson.title = title.trim();
         if (type !== undefined) lesson.type = type;
         if (durationSec !== undefined) lesson.durationSec = durationSec;
@@ -420,7 +446,12 @@ const deleteLesson = async (req, res) => {
                 message: "You are not authorized to delete this lesson"
             });
         }
-
+        if (course.status === "archived") {
+            return res.status(400).json({
+                success: false,
+                message: "Archived courses cannot be modified."
+            });
+        }
         await lesson.deleteOne();
 
         res.status(200).json({

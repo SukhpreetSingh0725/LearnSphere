@@ -4,9 +4,11 @@ const { createCourse,
         getMyCourses,
         updateCourse,
         deleteCourse,
+        archiveCourse,
         submitCourse,
         getPendingCourses,
         approveCourse,
+        restoreCourse,
         rejectCourse,
         getPublishedCourses,
         getPublishedCourseById,
@@ -56,6 +58,13 @@ router.patch(
     rejectCourse
 );
 
+// Archive course
+router.patch(
+    "/:id/archive",
+    protect,
+    authorizeRoles("instructor", "admin"),
+    archiveCourse
+);
 
 // Submit course for admin approval
 router.patch(
@@ -95,6 +104,13 @@ router.get(
     protect,
     authorizeRoles("admin"),
     getAllAdminCourses
+);
+// Restore archived course
+router.patch(
+    "/:id/restore",
+    protect,
+    authorizeRoles("instructor"),
+    restoreCourse
 );
 
 

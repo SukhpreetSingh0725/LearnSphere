@@ -59,8 +59,7 @@ const getMyCourses = async (req, res) => {
         const coursesWithEnrollments = await Promise.all(
             courses.map(async (course) => {
                 const enrollmentCount = await Enrollment.countDocuments({
-                    course: course._id,
-                    status: { $in: ["active", "completed"] }
+                    course: course._id
                 });
 
                 return {
@@ -98,7 +97,6 @@ const updateCourse = async (req, res) => {
             thumbnail
         } = req.body;
 
-        // Find course belonging to the logged-in instructor
         const course = await Course.findOne({
             _id: req.params.id,
             instructor: req.user._id
@@ -110,12 +108,49 @@ const updateCourse = async (req, res) => {
                 message: "Course not found or you are not authorized to update it"
             });
         }
+        if (course.status === "archived") {
+            return res.status(400).json({
+                success: false,
+                message: "Archived courses cannot be modified."
+            });
+        }
 
-        // Update only the fields provided
+        // Published course price cannot be changed
+        if (
+            course.status === "published" &&
+            price !== undefined &&
+            Number(price) !== Number(course.price)
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Course price cannot be changed after publication."
+            });
+        }
+
+        // Published courses with enrolled students cannot be edited
+        if (course.status === "published") {
+            const enrollmentCount = await Enrollment.countDocuments({
+                course: course._id,
+                status: { $in: ["active", "completed"] }
+            });
+
+            if (enrollmentCount > 0) {
+                return res.status(400).json({
+                    success: false,
+                    message: "This course cannot be edited because students are enrolled."
+                });
+            }
+        }
+
         if (title !== undefined) course.title = title;
         if (category !== undefined) course.category = category;
         if (level !== undefined) course.level = level;
-        if (price !== undefined) course.price = price;
+
+        // Keep the original price for published courses
+        if (price !== undefined && course.status !== "published") {
+            course.price = price;
+        }
+
         if (description !== undefined) course.description = description;
         if (thumbnail !== undefined) course.thumbnail = thumbnail;
 
@@ -154,17 +189,13 @@ const deleteCourse = async (req, res) => {
         }
 
         const enrollmentCount = await Enrollment.countDocuments({
-            course: course._id,
-            status: { $in: ["active", "completed"] }
+            course: course._id
         });
         
-        if (
-            course.status === "published" &&
-            enrollmentCount > 0
-        ) {
+        if (enrollmentCount > 0) {
             return res.status(400).json({
                 success: false,
-                message: "This course cannot be deleted because students are enrolled."
+                message: "This course has enrollment history and cannot be permanently deleted. Archive it instead."
             });
         }
         
@@ -192,6 +223,98 @@ const deleteCourse = async (req, res) => {
     }
 };
 
+// ARCHIVE COURSE
+const archiveCourse = async (req, res) => {
+    try {
+        const course = await Course.findOne({
+            _id: req.params.id,
+            instructor: req.user._id
+        });
+
+        if (!course) {
+            return res.status(404).json({
+                success: false,
+                message: "Course not found or you are not authorized."
+            });
+        }
+
+        if (course.status !== "published") {
+            return res.status(400).json({
+                success: false,
+                message: "Only published courses can be archived."
+            });
+        }
+
+        const enrollmentCount = await Enrollment.countDocuments({
+            course: course._id
+        });
+
+        if (enrollmentCount === 0) {
+            return res.status(400).json({
+                success: false,
+                message: "Courses without enrollments can be deleted instead."
+            });
+        }
+
+        course.status = "archived";
+        await course.save();
+
+        res.status(200).json({
+            success: true,
+            message: "Course archived successfully. Existing enrollment records are preserved.",
+            data: course
+        });
+
+    } catch (error) {
+        console.error("Archive course error:", error.message);
+
+        res.status(500).json({
+            success: false,
+            message: "Unable to archive course."
+        });
+    }
+};
+
+// RESTORE ARCHIVED COURSE
+const restoreCourse = async (req, res) => {
+    try {
+        const course = await Course.findOne({
+            _id: req.params.id,
+            instructor: req.user._id
+        });
+
+        if (!course) {
+            return res.status(404).json({
+                success: false,
+                message: "Course not found or you are not authorized."
+            });
+        }
+
+        if (course.status !== "archived") {
+            return res.status(400).json({
+                success: false,
+                message: "Only archived courses can be restored."
+            });
+        }
+
+        course.status = "published";
+        await course.save();
+
+        res.status(200).json({
+            success: true,
+            message: "Course restored successfully.",
+            data: course
+        });
+
+    } catch (error) {
+        console.error("Restore course error:", error.message);
+
+        res.status(500).json({
+            success: false,
+            message: "Unable to restore course."
+        });
+    }
+};
 // SUBMIT COURSE FOR APPROVAL
 const submitCourse = async (req, res) => {
     try {
@@ -425,9 +548,11 @@ module.exports = {
     getMyCourses,
     updateCourse,
     deleteCourse,
+    archiveCourse,
     submitCourse,
     getPendingCourses,
     approveCourse,
+    restoreCourse,
     rejectCourse,
     getPublishedCourses,
     getPublishedCourseById,
