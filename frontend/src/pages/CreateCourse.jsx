@@ -1,6 +1,7 @@
 import { useAuth } from "../context/AuthContext";
 import { useState } from "react";
 import "./CreateCourse.css";
+import Swal from "sweetalert2";
 
 function CreateCourse() {
   const [formData, setFormData] = useState({
@@ -13,7 +14,6 @@ function CreateCourse() {
   });
   const { token } = useAuth();
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState("");
 
   const handleChange = (e) => {
     setFormData({
@@ -24,31 +24,54 @@ function CreateCourse() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-  
+
+    if (
+      !formData.title.trim() ||
+      !formData.category.trim() ||
+      !formData.description.trim()
+    ) {
+      Swal.fire(
+        "Required Fields",
+        "Please fill in all required fields.",
+        "warning",
+      );
+      return;
+    }
+
+    if (
+      formData.price === "" ||
+      !Number.isFinite(Number(formData.price)) ||
+      Number(formData.price) < 0
+    ) {
+      Swal.fire(
+        "Invalid Price",
+        "Please enter a valid course price.",
+        "warning",
+      );
+      return;
+    }
+
     try {
       setLoading(true);
-      setMessage("");
-  
-      const response = await fetch(
-        "http://localhost:5000/api/courses",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({
-            ...formData,
-            price: Number(formData.price),
-          }),
-        }
-      );
-  
+
+      const response = await fetch("http://localhost:5000/api/courses", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          ...formData,
+          title: formData.title.trim(),
+          category: formData.category.trim(),
+          description: formData.description.trim(),
+          price: Number(formData.price),
+        }),
+      });
+
       const result = await response.json();
-  
+
       if (response.ok && result.success) {
-        setMessage("Course created successfully!");
-  
         setFormData({
           title: "",
           category: "",
@@ -57,12 +80,22 @@ function CreateCourse() {
           price: "",
           thumbnail: "",
         });
+
+        Swal.fire(
+          "Course Created!",
+          "Your course has been created successfully. You can now add its curriculum.",
+          "success",
+        );
       } else {
-        setMessage(result.message || "Failed to create course.");
+        Swal.fire(
+          "Error",
+          result.message || "Failed to create course.",
+          "error",
+        );
       }
     } catch (error) {
       console.error("Create course error:", error);
-      setMessage("Unable to connect to the server.");
+      Swal.fire("Error", "Unable to connect to the server.", "error");
     } finally {
       setLoading(false);
     }
@@ -75,16 +108,7 @@ function CreateCourse() {
         <p>Share your knowledge with students on LearnSphere.</p>
       </div>
 
-      {message && (
-        <p className={`create-course-message ${
-            message.includes("successfully") ? "success" : "error"
-        }`}>
-            {message}
-        </p>
-        )}
-
       <form className="create-course-form" onSubmit={handleSubmit}>
-
         <div className="form-group">
           <label>Course Title</label>
           <input
@@ -124,11 +148,7 @@ function CreateCourse() {
         <div className="form-row">
           <div className="form-group">
             <label>Difficulty Level</label>
-            <select
-              name="level"
-              value={formData.level}
-              onChange={handleChange}
-            >
+            <select name="level" value={formData.level} onChange={handleChange}>
               <option value="Beginner">Beginner</option>
               <option value="Intermediate">Intermediate</option>
               <option value="Advanced">Advanced</option>
@@ -161,13 +181,12 @@ function CreateCourse() {
         </div>
 
         <button
-            type="submit"
-            className="submit-course-form-btn"
-            disabled={loading}
-            >
-            {loading ? "Creating Course..." : "Create Course"}
+          type="submit"
+          className="submit-course-form-btn"
+          disabled={loading}
+        >
+          {loading ? "Creating Course..." : "Create Course"}
         </button>
-
       </form>
     </div>
   );
