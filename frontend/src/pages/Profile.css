@@ -142,8 +142,8 @@
 }
 
 .profile-form button {
-    align-self: flex-start;
-    padding: 11px 24px;
+    align-self: center;
+    padding: 11px 30px;
     background: #1e40af;
     color: #ffffff;
     border: none;
@@ -151,10 +151,12 @@
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .profile-form button:hover:not(:disabled) {
     background: #1e3a8a;
+    transform: translateY(-2px);
 }
 
 .profile-form button:disabled {

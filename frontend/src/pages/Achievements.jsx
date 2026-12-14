@@ -1,7 +1,7 @@
-
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import "./Achievements.css";
+import Swal from "sweetalert2";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
@@ -10,7 +10,6 @@ function Achievements() {
 
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
 
   useEffect(() => {
     const fetchAchievements = async () => {
@@ -62,7 +61,7 @@ function Achievements() {
 
         setCourses(coursesWithProgress);
       } catch (err) {
-        setError(err.message);
+        Swal.fire("Loading Failed", err.message, "error");
       } finally {
         setLoading(false);
       }
@@ -103,7 +102,7 @@ function Achievements() {
 
       window.URL.revokeObjectURL(url);
     } catch (err) {
-      setError(err.message);
+      Swal.fire("Download Failed", err.message, "error");
     }
   };
 
@@ -116,8 +115,6 @@ function Achievements() {
 
       {loading ? (
         <p>Loading achievements...</p>
-      ) : error ? (
-        <p className="achievements-error">{error}</p>
       ) : completedCourses.length === 0 ? (
         <div className="achievements-empty">
           <h3>No certificates earned yet</h3>

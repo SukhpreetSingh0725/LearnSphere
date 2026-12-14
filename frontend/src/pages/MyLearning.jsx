@@ -1,7 +1,7 @@
-
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import "./MyLearning.css";
+import Swal from "sweetalert2";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
@@ -10,7 +10,6 @@ function MyLearning() {
 
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
   const [refundRequests, setRefundRequests] = useState([]);
   const [refundReason, setRefundReason] = useState({});
   const [refundLoading, setRefundLoading] = useState({});
@@ -89,7 +88,7 @@ function MyLearning() {
 
         setCourses(coursesWithProgress);
       } catch (err) {
-        setError(err.message);
+        Swal.fire("Loading Failed", err.message, "error");
       } finally {
         setLoading(false);
       }
@@ -155,7 +154,7 @@ function MyLearning() {
 
       window.URL.revokeObjectURL(url);
     } catch (err) {
-      setError(err.message);
+      Swal.fire("Download Failed", err.message, "error");
     }
   };
 
@@ -163,7 +162,11 @@ function MyLearning() {
     const reason = refundReason[paymentId]?.trim();
 
     if (!reason) {
-      window.alert("Please enter a refund reason.");
+      Swal.fire(
+        "Reason Required",
+        "Please enter a refund reason.",
+        "warning"
+      );
       return;
     }
 
@@ -198,9 +201,13 @@ function MyLearning() {
         [paymentId]: "",
       }));
 
-      window.alert("Refund request submitted successfully.");
+      Swal.fire(
+        "Request Submitted",
+        "Your refund request has been submitted successfully.",
+        "success"
+      );
     } catch (err) {
-      window.alert(err.message);
+      Swal.fire("Request Failed", err.message, "error");
     } finally {
       setRefundLoading((prev) => ({
         ...prev,
@@ -211,10 +218,6 @@ function MyLearning() {
 
   if (loading) {
     return <p className="learning-message">Loading your courses...</p>;
-  }
-
-  if (error) {
-    return <p className="learning-error">{error}</p>;
   }
 
   const completedCourses = courses.filter(
@@ -253,40 +256,7 @@ function MyLearning() {
         </div>
       </div>
 
-      {refundRequests.length > 0 && (
-  <section className="refund-history">
-    <h2>My Refund History</h2>
-    <p>Track all your refund requests.</p>
 
-    <div className="refund-history-list">
-      {refundRequests.map((request) => (
-        <div className="refund-history-card" key={request._id}>
-          <h3>{request.course?.title || "Course"}</h3>
-
-          <p>
-            Amount: ₹
-            {((request.payment?.amount || 0) / 100).toFixed(2)}
-          </p>
-
-          <p>Reason: {request.reason}</p>
-
-          <p>
-            Requested:{" "}
-            {new Date(request.createdAt).toLocaleDateString()}
-          </p>
-
-          <p>
-            Status: <strong>{request.status.toUpperCase()}</strong>
-          </p>
-
-          {request.adminNote && (
-            <p>Admin Note: {request.adminNote}</p>
-          )}
-        </div>
-      ))}
-    </div>
-  </section>
-)}
       {courses.length === 0 ? (
         <div className="learning-empty">
           <h3>No enrolled courses yet</h3>

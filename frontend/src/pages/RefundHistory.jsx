@@ -1,15 +1,13 @@
-
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import "./RefundHistory.css";
-
+import Swal from "sweetalert2";
 const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 function RefundHistory() {
   const { token } = useAuth();
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
 
   useEffect(() => {
     const fetchRequests = async () => {
@@ -30,7 +28,7 @@ function RefundHistory() {
 
         setRequests(data.data || []);
       } catch (err) {
-        setError(err.message);
+        Swal.fire("Loading Failed", err.message, "error");
       } finally {
         setLoading(false);
       }
@@ -40,8 +38,6 @@ function RefundHistory() {
   }, [token]);
 
   if (loading) return <p>Loading refund history...</p>;
-  if (error) return <p className="refund-history-error">{error}</p>;
-
   return (
     <div className="refund-history-page">
       <div className="refund-history-heading">

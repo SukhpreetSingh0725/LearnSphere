@@ -80,7 +80,7 @@
   flex-direction: column;
   overflow: hidden;
   background: #ffffff;
-  border: 1px solid #022758;
+  border: 1px solid #0250af !important;
   border-radius: 11px;
   box-shadow: 0 2px 7px rgba(15, 23, 42, 0.03);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -129,7 +129,7 @@
   margin: 19px 0 15px;
   padding: 15px;
   background: #f8fafc;
-  border: 1px solid #07428f;
+  border: 1px solid #07428f !important;
   border-radius: 8px;
 }
 
@@ -155,7 +155,7 @@
   height: 9px;
   overflow: hidden;
   background: #e2e8f0;
-  border: 1px solid #517cb4;
+  border: 1px solid #0048a5 !important;
   border-radius: 20px;
 }
 
@@ -315,7 +315,7 @@
   margin-top: 16px;
   padding: 14px;
   background: #f8fafc;
-  border: 1px solid #07428f;
+  border: 1px solid #07428f !important;
   border-radius: 8px;
 }
 
@@ -326,7 +326,7 @@
   box-sizing: border-box;
   padding: 10px;
   margin-bottom: 10px;
-  border: 1px solid #94a3b8;
+  border: 1px solid #064195 !important;
   border-radius: 6px;
   font-family: inherit;
   font-size: 13px;
@@ -389,4 +389,173 @@
   margin: 8px 0;
   color: #475569;
   font-size: 14px;
+}
+
+/* My Learning UI Improvements */
+
+.my-learning {
+  padding: 30px;
+  background: #f1f5f9;
+  min-height: 100%;
+}
+
+/* Page Heading */
+
+.learning-heading h2 {
+  color: #12366b;
+  font-size: 28px;
+  letter-spacing: -0.4px;
+}
+
+.learning-heading p {
+  color: #475569 !important;
+}
+
+/* Summary Cards */
+
+.learning-summary div {
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #2563eb;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+}
+
+.learning-summary h3 {
+  color: #1d4ed8;
+}
+
+.learning-summary p {
+  color: #475569;
+}
+
+/* Course Cards */
+
+.learning-card {
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+}
+
+.learning-card:hover {
+  border-color: #2563eb;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.10);
+}
+
+.learning-card img {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.learning-card-content {
+  padding: 21px;
+}
+
+.learning-card-content h3 {
+  color: #12366b;
+}
+
+.learning-card-content p {
+  color: #475569;
+}
+
+/* Progress Section */
+
+.course-progress {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+}
+
+.course-progress-heading {
+  color: #334155;
+}
+
+.course-progress-heading strong {
+  color: #1d4ed8;
+}
+
+.course-progress-track {
+  border: none;
+  background: #dbeafe;
+}
+
+.course-progress-fill {
+  background: linear-gradient(90deg, #1d4ed8, #60a5fa);
+}
+
+/* Course Buttons */
+
+.learning-card-content button {
+  padding: 12px 15px;
+  border: 1px solid #1d4ed8;
+  border-radius: 8px;
+  background: #1d4ed8;
+  font-size: 14px;
+}
+
+.learning-card-content button:hover {
+  background: #12366b;
+  border-color: #12366b;
+  transform: translateY(-1px);
+}
+
+/* Refund Section */
+
+.refund-section {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+}
+
+.refund-section textarea {
+  border: 1px solid #cbd5e1;
+  outline: none;
+}
+
+.refund-section textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.refund-status {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+/* Refund History */
+
+.refund-history-card {
+  border: 1px solid #cbd5e1;
+  border-radius: 11px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.refund-history-card h3 {
+  color: #12366b;
+}
+
+.refund-history-card p {
+  color: #475569;
+}
+
+/* Empty State */
+
+.learning-empty {
+  border: 1px dashed #94a3b8;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.learning-empty p {
+  color: #475569;
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+  .my-learning {
+    padding: 20px 12px;
+  }
+}
+.learning-card-content button + button {
+  margin-top: 13px;
 }

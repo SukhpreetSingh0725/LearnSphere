@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { uploadProfileImage } from "../utils/uploadVideo";
 import "./Profile.css";
+import Swal from "sweetalert2";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
@@ -21,7 +22,7 @@ function Profile() {
     const [saving, setSaving] = useState(false);
     const [uploading, setUploading] = useState(false);
     const [message, setMessage] = useState("");
-    const [error, setError] = useState("");
+
 
     useEffect(() => {
         const fetchProfile = async () => {
@@ -45,7 +46,7 @@ function Profile() {
                     profileImage: data.data.profileImage || ""
                 });
             } catch (err) {
-                setError(err.message);
+                Swal.fire("Loading Failed", err.message, "error");
             } finally {
                 setLoading(false);
             }
@@ -71,7 +72,6 @@ function Profile() {
         if (!file) return;
 
         setMessage("");
-        setError("");
 
         const localPreview = URL.createObjectURL(file);
         setPreview(localPreview);
@@ -95,7 +95,7 @@ function Profile() {
         } catch (err) {
             setPreview("");
             URL.revokeObjectURL(localPreview);
-            setError(err.message);
+            Swal.fire("Upload Failed", err.message, "error");
         } finally {
             setUploading(false);
             e.target.value = "";
@@ -106,8 +106,6 @@ function Profile() {
         e.preventDefault();
 
         setSaving(true);
-        setMessage("");
-        setError("");
 
         try {
             const response = await fetch(`${API}/api/auth/profile`, {
@@ -136,10 +134,10 @@ function Profile() {
 
             updateUser(data.data);
 
-            setMessage("Profile updated successfully!");
+            Swal.fire("Success", "Profile updated successfully!", "success");
         } catch (err) {
-            setError(err.message);
-        } finally {
+            Swal.fire("Update Failed", err.message, "error");
+        }finally {
             setSaving(false);
         }
     };
@@ -155,15 +153,7 @@ function Profile() {
                     <span>✓</span>
                     {message}
                 </div>
-            )}
-    
-            {error && (
-                <div className="profile-toast profile-toast-error">
-                    <span>!</span>
-                    {error}
-                </div>
-            )}
-    
+            )}    
             <div className="profile-header">
                 <h2>My Profile</h2>
                 <p>Manage your LearnSphere account information.</p>

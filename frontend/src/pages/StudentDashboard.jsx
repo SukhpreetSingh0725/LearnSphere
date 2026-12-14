@@ -1,20 +1,40 @@
-
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import MyLearning from "./MyLearning";
 import "./StudentDashboard.css";
 import RefundHistory from "./RefundHistory";
 import Achievements from "./Achievements";
+import Swal from "sweetalert2";
+import { useNavigate } from "react-router-dom";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 function StudentDashboard() {
-  const { token, user } = useAuth();
+  const { token, user, logout } = useAuth();
+  const navigate = useNavigate();
 
   const [activeTab, setActiveTab] = useState("Overview");
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+
+const handleLogout = async () => {
+  const result = await Swal.fire({
+    title: "Logout?",
+    text: "Are you sure you want to logout?",
+    icon: "question",
+    showCancelButton: true,
+    confirmButtonText: "Yes, Logout",
+    cancelButtonText: "Cancel",
+    confirmButtonColor: "#dc2626",
+  });
+
+  if (result.isConfirmed) {
+    logout();
+    navigate("/login");
+  }
+};
 
   const menuItems = [
     "Overview",
@@ -83,8 +103,8 @@ function StudentDashboard() {
         setCourses(coursesWithProgress);
 
       } catch (err) {
-        setError(err.message);
-      } finally {
+        Swal.fire("Loading Failed", err.message, "error");
+    } finally {
         setLoading(false);
       }
     };
@@ -145,25 +165,82 @@ function StudentDashboard() {
   
       window.URL.revokeObjectURL(url);
     } catch (err) {
-      setError(err.message);
-    }
+      Swal.fire("Download Failed", err.message, "error");
+  }
   };
 
   return (
     <div className="student-dashboard">
-      <aside className="student-sidebar">
-        <h2>LearnSphere</h2>
+     {mobileSidebarOpen && (
+  <div
+    className="student-sidebar-overlay"
+    onClick={() => setMobileSidebarOpen(false)}
+  />
+)}
 
-        {menuItems.map((item) => (
-          <button
-            key={item}
-            className={activeTab === item ? "active" : ""}
-            onClick={() => setActiveTab(item)}
-          >
-            {item}
-          </button>
-        ))}
-      </aside>
+<aside
+  className={`student-sidebar
+    ${sidebarCollapsed ? "student-sidebar-collapsed" : ""}
+    ${mobileSidebarOpen ? "student-sidebar-mobile-open" : ""}`}
+>
+  <button
+    className="student-sidebar-toggle"
+    onClick={() => {
+      if (window.innerWidth <= 700) {
+        setMobileSidebarOpen(!mobileSidebarOpen);
+      } else {
+        setSidebarCollapsed(!sidebarCollapsed);
+      }
+    }}
+    aria-label="Toggle sidebar"
+  >
+    ☰
+  </button>
+
+  <div className="student-logo">
+    <h2>LearnSphere</h2>
+    <p>Student Panel</p>
+  </div>
+
+  <nav className="student-menu">
+    {menuItems.map((item) => (
+      <button
+        key={item}
+        title={item}
+        className={
+          activeTab === item
+            ? "student-menu-item active"
+            : "student-menu-item"
+        }
+        onClick={() => {
+          setActiveTab(item);
+          setMobileSidebarOpen(false);
+        }}
+      >
+        <span className="student-menu-short">
+          {item === "Overview"
+            ? "O"
+            : item === "My Learning"
+            ? "M"
+            : item === "Refund History"
+            ? "R"
+            : "A"}
+        </span>
+
+        <span className="student-menu-label">{item}</span>
+      </button>
+    ))}
+
+    <button
+      className="student-menu-item student-logout"
+      title="Logout"
+      onClick={handleLogout}
+    >
+      <span className="student-menu-short">L</span>
+      <span className="student-menu-label">Logout</span>
+    </button>
+  </nav>
+</aside>
 
       <main className="student-main">
         {activeTab === "Overview" && (
@@ -176,10 +253,8 @@ function StudentDashboard() {
             </div>
 
             {loading ? (
-              <p>Loading your dashboard...</p>
-            ) : error ? (
-              <p className="student-dashboard-error">{error}</p>
-            ) : (
+                <p>Loading your dashboard...</p>
+              ) : (
               <>
                 <div className="student-stats">
                   <div className="student-stat-card">
